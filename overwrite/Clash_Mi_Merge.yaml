@@ -3,7 +3,7 @@
 # rules = 源文件 prepend-rules + 同一模板 clash/Custom_Clash.ini 经 subconverter 展开的完整订阅规则。
 # Clash Mi 的 YAML 覆写对列表整体替换，所以这里的 rules 会替换订阅 rules，等效于把 prepend-rules 放到最前。
 # 注意：find-process-mode 会被 Clash Mi「核心设置 → 进程匹配模式」再覆盖，每台机器需在 App 里设为 always。
-# 订阅：1531 条，前置：63 条，合计：1594 条
+# 订阅：1647 条，前置：63 条，合计：1710 条
 ipv6: false
 find-process-mode: always
 external-ui-url: ''
@@ -379,6 +379,7 @@ rules:
 - DOMAIN-SUFFIX,0044696.com,🎯 全球直连
 - DOMAIN-SUFFIX,028zk01.net,🎯 全球直连
 - DOMAIN-SUFFIX,03241119.xyz,🎯 全球直连
+- DOMAIN-SUFFIX,03917003.com,🎯 全球直连
 - DOMAIN-SUFFIX,04805545.com,🎯 全球直连
 - DOMAIN-SUFFIX,0734cn.top,🎯 全球直连
 - DOMAIN-SUFFIX,0759mall.com,🎯 全球直连
@@ -396,6 +397,7 @@ rules:
 - DOMAIN-SUFFIX,1335273.com,🎯 全球直连
 - DOMAIN-SUFFIX,14590562.com,🎯 全球直连
 - DOMAIN-SUFFIX,153532.com,🎯 全球直连
+- DOMAIN-SUFFIX,16688.store,🎯 全球直连
 - DOMAIN-SUFFIX,17van.com,🎯 全球直连
 - DOMAIN-SUFFIX,1996999.xyz,🎯 全球直连
 - DOMAIN-SUFFIX,1o057bolbb.com,🎯 全球直连
@@ -469,6 +471,7 @@ rules:
 - DOMAIN-SUFFIX,88996api.cloud,🎯 全球直连
 - DOMAIN-SUFFIX,8dks.com,🎯 全球直连
 - DOMAIN-SUFFIX,8kc.top,🎯 全球直连
+- DOMAIN-SUFFIX,8quan.com,🎯 全球直连
 - DOMAIN-SUFFIX,8x14khzwmi.com,🎯 全球直连
 - DOMAIN-SUFFIX,8z8dlsjkn2.com,🎯 全球直连
 - DOMAIN-SUFFIX,900cha.com,🎯 全球直连
@@ -497,6 +500,7 @@ rules:
 - DOMAIN-SUFFIX,adsmart.cc,🎯 全球直连
 - DOMAIN-SUFFIX,afeica.com,🎯 全球直连
 - DOMAIN-SUFFIX,afuns.me,🎯 全球直连
+- DOMAIN-SUFFIX,agag.pp.ua,🎯 全球直连
 - DOMAIN-SUFFIX,agentkey.app,🎯 全球直连
 - DOMAIN-SUFFIX,agentscope.io,🎯 全球直连
 - DOMAIN-SUFFIX,agi2rjr.cc,🎯 全球直连
@@ -514,6 +518,7 @@ rules:
 - DOMAIN-SUFFIX,aiyohoo.com,🎯 全球直连
 - DOMAIN-SUFFIX,akamaihd.net,🎯 全球直连
 - DOMAIN-SUFFIX,akamaized.net,🎯 全球直连
+- DOMAIN-SUFFIX,aliziku.com,🎯 全球直连
 - DOMAIN-SUFFIX,allptt.com,🎯 全球直连
 - DOMAIN-SUFFIX,allsaints.top,🎯 全球直连
 - DOMAIN-SUFFIX,alonginwind.eu.org,🎯 全球直连
@@ -577,6 +582,7 @@ rules:
 - DOMAIN-SUFFIX,biaoda.me,🎯 全球直连
 - DOMAIN-SUFFIX,bingshandashu.com,🎯 全球直连
 - DOMAIN-SUFFIX,bitauto.hk,🎯 全球直连
+- DOMAIN-SUFFIX,bjpaa.org,🎯 全球直连
 - DOMAIN-SUFFIX,bjssjsyy.com,🎯 全球直连
 - DOMAIN-SUFFIX,bjtzeduyun.com,🎯 全球直连
 - DOMAIN-SUFFIX,bochaai.com,🎯 全球直连
@@ -620,6 +626,8 @@ rules:
 - DOMAIN-SUFFIX,cgicop.com,🎯 全球直连
 - DOMAIN-SUFFIX,changjirb.com,🎯 全球直连
 - DOMAIN-SUFFIX,changzhi.top,🎯 全球直连
+- DOMAIN-SUFFIX,chaodingjizhi.com,🎯 全球直连
+- DOMAIN-SUFFIX,chaodingroi.com,🎯 全球直连
 - DOMAIN-SUFFIX,chaoway.net,🎯 全球直连
 - DOMAIN-SUFFIX,chatlabs.net,🎯 全球直连
 - DOMAIN-SUFFIX,chaxunjiao.com,🎯 全球直连
@@ -705,6 +713,7 @@ rules:
 - DOMAIN-SUFFIX,diyiedu.com,🎯 全球直连
 - DOMAIN-SUFFIX,dldcsj.com,🎯 全球直连
 - DOMAIN-SUFFIX,dnshe.com,🎯 全球直连
+- DOMAIN-SUFFIX,doc110.com,🎯 全球直连
 - DOMAIN-SUFFIX,docker.1panel.live,🎯 全球直连
 - DOMAIN-SUFFIX,docker.kejilion.pro,🎯 全球直连
 - DOMAIN-SUFFIX,docker.unsee.tech,🎯 全球直连
@@ -795,6 +804,7 @@ rules:
 - DOMAIN-SUFFIX,fzshouji.com,🎯 全球直连
 - DOMAIN-SUFFIX,fzvcolco.com,🎯 全球直连
 - DOMAIN-SUFFIX,fzwqq.com,🎯 全球直连
+- DOMAIN-SUFFIX,g74.com,🎯 全球直连
 - DOMAIN-SUFFIX,g7c3wqc.cc,🎯 全球直连
 - DOMAIN-SUFFIX,gacicv.com,🎯 全球直连
 - DOMAIN-SUFFIX,gaishitongshu.com,🎯 全球直连
@@ -920,10 +930,12 @@ rules:
 - DOMAIN-SUFFIX,hnzjyw.com,🎯 全球直连
 - DOMAIN-SUFFIX,ho9.cc,🎯 全球直连
 - DOMAIN-SUFFIX,hoaihe.store,🎯 全球直连
+- DOMAIN-SUFFIX,hongren.co,🎯 全球直连
 - DOMAIN-SUFFIX,hongxingdl.com,🎯 全球直连
 - DOMAIN-SUFFIX,hongxingdl.love,🎯 全球直连
 - DOMAIN-SUFFIX,hongyanyanbaihuo.online,🎯 全球直连
 - DOMAIN-SUFFIX,hooos.com,🎯 全球直连
+- DOMAIN-SUFFIX,houwei-tech.com,🎯 全球直连
 - DOMAIN-SUFFIX,hoyoget.com,🎯 全球直连
 - DOMAIN-SUFFIX,hpr7e.top,🎯 全球直连
 - DOMAIN-SUFFIX,hprtupgrade.com,🎯 全球直连
@@ -953,6 +965,7 @@ rules:
 - DOMAIN-SUFFIX,hwjianmo.com,🎯 全球直连
 - DOMAIN-SUFFIX,hwwlyz.com,🎯 全球直连
 - DOMAIN-SUFFIX,hwzuku.com,🎯 全球直连
+- DOMAIN-SUFFIX,hxzhyl.com,🎯 全球直连
 - DOMAIN-SUFFIX,hybiome.com,🎯 全球直连
 - DOMAIN-SUFFIX,hzhuanen.top,🎯 全球直连
 - DOMAIN-SUFFIX,hzlawyer.net,🎯 全球直连
@@ -1000,6 +1013,7 @@ rules:
 - DOMAIN-SUFFIX,ipshu.com,🎯 全球直连
 - DOMAIN-SUFFIX,iq.com,🎯 全球直连
 - DOMAIN-SUFFIX,iquantumad.com,🎯 全球直连
+- DOMAIN-SUFFIX,irealer.com,🎯 全球直连
 - DOMAIN-SUFFIX,isbestgame.com,🎯 全球直连
 - DOMAIN-SUFFIX,istoreos.com,🎯 全球直连
 - DOMAIN-SUFFIX,itptg.com,🎯 全球直连
@@ -1012,12 +1026,14 @@ rules:
 - DOMAIN-SUFFIX,jh96095.com,🎯 全球直连
 - DOMAIN-SUFFIX,jiangningwater.com,🎯 全球直连
 - DOMAIN-SUFFIX,jiangyuxj.com,🎯 全球直连
+- DOMAIN-SUFFIX,jianqingtech.com,🎯 全球直连
 - DOMAIN-SUFFIX,jianzhixiaoke.net,🎯 全球直连
 - DOMAIN-SUFFIX,jiaohukejian.com,🎯 全球直连
 - DOMAIN-SUFFIX,jiaoyanyun.com,🎯 全球直连
 - DOMAIN-SUFFIX,jieyoutsg.com,🎯 全球直连
 - DOMAIN-SUFFIX,jieyunwangluokeji.com,🎯 全球直连
 - DOMAIN-SUFFIX,jiliuwang.net,🎯 全球直连
+- DOMAIN-SUFFIX,jinbizhihui.com,🎯 全球直连
 - DOMAIN-SUFFIX,jingheiot.com,🎯 全球直连
 - DOMAIN-SUFFIX,jingxi-wl.com,🎯 全球直连
 - DOMAIN-SUFFIX,jinsan168.com,🎯 全球直连
@@ -1167,6 +1183,7 @@ rules:
 - DOMAIN-SUFFIX,moctory.com,🎯 全球直连
 - DOMAIN-SUFFIX,modaiyun.com,🎯 全球直连
 - DOMAIN-SUFFIX,modelscope.net,🎯 全球直连
+- DOMAIN-SUFFIX,mojuedu.com,🎯 全球直连
 - DOMAIN-SUFFIX,monkeyray.net,🎯 全球直连
 - DOMAIN-SUFFIX,montain.top,🎯 全球直连
 - DOMAIN-SUFFIX,morefuntengyun.com,🎯 全球直连
@@ -1224,6 +1241,7 @@ rules:
 - DOMAIN-SUFFIX,onesetapp.com,🎯 全球直连
 - DOMAIN-SUFFIX,onetoken.sh,🎯 全球直连
 - DOMAIN-SUFFIX,onetools.top,🎯 全球直连
+- DOMAIN-SUFFIX,open.ad.jp,🎯 全球直连
 - DOMAIN-SUFFIX,openappfilter.com,🎯 全球直连
 - DOMAIN-SUFFIX,opencool.top,🎯 全球直连
 - DOMAIN-SUFFIX,openevai.com,🎯 全球直连
@@ -1415,7 +1433,6 @@ rules:
 - DOMAIN-SUFFIX,szyrtech.com,🎯 全球直连
 - DOMAIN-SUFFIX,taichuansmart.com,🎯 全球直连
 - DOMAIN-SUFFIX,tailgdd.com,🎯 全球直连
-- DOMAIN-SUFFIX,tailscale.com,🎯 全球直连
 - DOMAIN-SUFFIX,taiqp.com,🎯 全球直连
 - DOMAIN-SUFFIX,tajiduo.com,🎯 全球直连
 - DOMAIN-SUFFIX,talk-cloud.net,🎯 全球直连
@@ -1510,6 +1527,7 @@ rules:
 - DOMAIN-SUFFIX,vlan5.com,🎯 全球直连
 - DOMAIN-SUFFIX,volcanomob.com,🎯 全球直连
 - DOMAIN-SUFFIX,vpsjyz.com,🎯 全球直连
+- DOMAIN-SUFFIX,vr001.net,🎯 全球直连
 - DOMAIN-SUFFIX,vryfh.top,🎯 全球直连
 - DOMAIN-SUFFIX,vsoul.top,🎯 全球直连
 - DOMAIN-SUFFIX,vtools.online,🎯 全球直连
@@ -1618,6 +1636,7 @@ rules:
 - DOMAIN-SUFFIX,xzsckj.com,🎯 全球直连
 - DOMAIN-SUFFIX,xzzhtc.com,🎯 全球直连
 - DOMAIN-SUFFIX,yayi360.com,🎯 全球直连
+- DOMAIN-SUFFIX,yc027.com,🎯 全球直连
 - DOMAIN-SUFFIX,ychpt.com,🎯 全球直连
 - DOMAIN-SUFFIX,ycjintou.com,🎯 全球直连
 - DOMAIN-SUFFIX,ycoo.net,🎯 全球直连
@@ -1657,8 +1676,10 @@ rules:
 - DOMAIN-SUFFIX,yuanqidesk3.com,🎯 全球直连
 - DOMAIN-SUFFIX,yueti.vip,🎯 全球直连
 - DOMAIN-SUFFIX,yueyouqu.com,🎯 全球直连
+- DOMAIN-SUFFIX,yunchen888.com,🎯 全球直连
 - DOMAIN-SUFFIX,yunqin.online,🎯 全球直连
 - DOMAIN-SUFFIX,yunzuoye.net,🎯 全球直连
+- DOMAIN-SUFFIX,yx007.com,🎯 全球直连
 - DOMAIN-SUFFIX,yydsys.de,🎯 全球直连
 - DOMAIN-SUFFIX,yyshub.top,🎯 全球直连
 - DOMAIN-SUFFIX,yyxdmn.com,🎯 全球直连
@@ -1693,6 +1714,7 @@ rules:
 - DOMAIN-SUFFIX,znigddzwz.cc,🎯 全球直连
 - DOMAIN-SUFFIX,znnu.com,🎯 全球直连
 - DOMAIN-SUFFIX,znztv.com,🎯 全球直连
+- DOMAIN-SUFFIX,zonlihome.com,🎯 全球直连
 - DOMAIN-SUFFIX,zqin758.xyz,🎯 全球直连
 - DOMAIN-SUFFIX,zsdc.eu.org,🎯 全球直连
 - DOMAIN-SUFFIX,zsytit.com,🎯 全球直连
@@ -1713,6 +1735,100 @@ rules:
 - DOMAIN-SUFFIX,zzz-log-upload-os.hoyoverse.com,🎯 全球直连
 - DOMAIN-SUFFIX,zzzcaculator.top,🎯 全球直连
 - DOMAIN-SUFFIX,zzzmap.com,🎯 全球直连
+- DOMAIN,controlplane.tailscale.com,🎯 全球直连
+- DOMAIN,derp10b.tailscale.com,🎯 全球直连
+- DOMAIN,derp10c.tailscale.com,🎯 全球直连
+- DOMAIN,derp10d.tailscale.com,🎯 全球直连
+- DOMAIN,derp11e.tailscale.com,🎯 全球直连
+- DOMAIN,derp11f.tailscale.com,🎯 全球直连
+- DOMAIN,derp11g.tailscale.com,🎯 全球直连
+- DOMAIN,derp12d.tailscale.com,🎯 全球直连
+- DOMAIN,derp12e.tailscale.com,🎯 全球直连
+- DOMAIN,derp12f.tailscale.com,🎯 全球直连
+- DOMAIN,derp13b.tailscale.com,🎯 全球直连
+- DOMAIN,derp13c.tailscale.com,🎯 全球直连
+- DOMAIN,derp13d.tailscale.com,🎯 全球直连
+- DOMAIN,derp14b.tailscale.com,🎯 全球直连
+- DOMAIN,derp14c.tailscale.com,🎯 全球直连
+- DOMAIN,derp14d.tailscale.com,🎯 全球直连
+- DOMAIN,derp14e.tailscale.com,🎯 全球直连
+- DOMAIN,derp15b.tailscale.com,🎯 全球直连
+- DOMAIN,derp15c.tailscale.com,🎯 全球直连
+- DOMAIN,derp15d.tailscale.com,🎯 全球直连
+- DOMAIN,derp16b.tailscale.com,🎯 全球直连
+- DOMAIN,derp16c.tailscale.com,🎯 全球直连
+- DOMAIN,derp16d.tailscale.com,🎯 全球直连
+- DOMAIN,derp17b.tailscale.com,🎯 全球直连
+- DOMAIN,derp17c.tailscale.com,🎯 全球直连
+- DOMAIN,derp17d.tailscale.com,🎯 全球直连
+- DOMAIN,derp18b.tailscale.com,🎯 全球直连
+- DOMAIN,derp18c.tailscale.com,🎯 全球直连
+- DOMAIN,derp18d.tailscale.com,🎯 全球直连
+- DOMAIN,derp19b.tailscale.com,🎯 全球直连
+- DOMAIN,derp19c.tailscale.com,🎯 全球直连
+- DOMAIN,derp19d.tailscale.com,🎯 全球直连
+- DOMAIN,derp1f.tailscale.com,🎯 全球直连
+- DOMAIN,derp1g.tailscale.com,🎯 全球直连
+- DOMAIN,derp1h.tailscale.com,🎯 全球直连
+- DOMAIN,derp1i.tailscale.com,🎯 全球直连
+- DOMAIN,derp1j.tailscale.com,🎯 全球直连
+- DOMAIN,derp1k.tailscale.com,🎯 全球直连
+- DOMAIN,derp20b.tailscale.com,🎯 全球直连
+- DOMAIN,derp20c.tailscale.com,🎯 全球直连
+- DOMAIN,derp20d.tailscale.com,🎯 全球直连
+- DOMAIN,derp21b.tailscale.com,🎯 全球直连
+- DOMAIN,derp21c.tailscale.com,🎯 全球直连
+- DOMAIN,derp21d.tailscale.com,🎯 全球直连
+- DOMAIN,derp22b.tailscale.com,🎯 全球直连
+- DOMAIN,derp22c.tailscale.com,🎯 全球直连
+- DOMAIN,derp22d.tailscale.com,🎯 全球直连
+- DOMAIN,derp23b.tailscale.com,🎯 全球直连
+- DOMAIN,derp23c.tailscale.com,🎯 全球直连
+- DOMAIN,derp23d.tailscale.com,🎯 全球直连
+- DOMAIN,derp25b.tailscale.com,🎯 全球直连
+- DOMAIN,derp25c.tailscale.com,🎯 全球直连
+- DOMAIN,derp25d.tailscale.com,🎯 全球直连
+- DOMAIN,derp26b.tailscale.com,🎯 全球直连
+- DOMAIN,derp26c.tailscale.com,🎯 全球直连
+- DOMAIN,derp26d.tailscale.com,🎯 全球直连
+- DOMAIN,derp27b.tailscale.com,🎯 全球直连
+- DOMAIN,derp27c.tailscale.com,🎯 全球直连
+- DOMAIN,derp27d.tailscale.com,🎯 全球直连
+- DOMAIN,derp27e.tailscale.com,🎯 全球直连
+- DOMAIN,derp28b.tailscale.com,🎯 全球直连
+- DOMAIN,derp28c.tailscale.com,🎯 全球直连
+- DOMAIN,derp28d.tailscale.com,🎯 全球直连
+- DOMAIN,derp28e.tailscale.com,🎯 全球直连
+- DOMAIN,derp2d.tailscale.com,🎯 全球直连
+- DOMAIN,derp2e.tailscale.com,🎯 全球直连
+- DOMAIN,derp2f.tailscale.com,🎯 全球直连
+- DOMAIN,derp3e.tailscale.com,🎯 全球直连
+- DOMAIN,derp3f.tailscale.com,🎯 全球直连
+- DOMAIN,derp3g.tailscale.com,🎯 全球直连
+- DOMAIN,derp3h.tailscale.com,🎯 全球直连
+- DOMAIN,derp4f.tailscale.com,🎯 全球直连
+- DOMAIN,derp4g.tailscale.com,🎯 全球直连
+- DOMAIN,derp4h.tailscale.com,🎯 全球直连
+- DOMAIN,derp4i.tailscale.com,🎯 全球直连
+- DOMAIN,derp4j.tailscale.com,🎯 全球直连
+- DOMAIN,derp4k.tailscale.com,🎯 全球直连
+- DOMAIN,derp4l.tailscale.com,🎯 全球直连
+- DOMAIN,derp5e.tailscale.com,🎯 全球直连
+- DOMAIN,derp5f.tailscale.com,🎯 全球直连
+- DOMAIN,derp5g.tailscale.com,🎯 全球直连
+- DOMAIN,derp6b.tailscale.com,🎯 全球直连
+- DOMAIN,derp6c.tailscale.com,🎯 全球直连
+- DOMAIN,derp6d.tailscale.com,🎯 全球直连
+- DOMAIN,derp7e.tailscale.com,🎯 全球直连
+- DOMAIN,derp7f.tailscale.com,🎯 全球直连
+- DOMAIN,derp7g.tailscale.com,🎯 全球直连
+- DOMAIN,derp7h.tailscale.com,🎯 全球直连
+- DOMAIN,derp8e.tailscale.com,🎯 全球直连
+- DOMAIN,derp8f.tailscale.com,🎯 全球直连
+- DOMAIN,derp8g.tailscale.com,🎯 全球直连
+- DOMAIN,derp9d.tailscale.com,🎯 全球直连
+- DOMAIN,derp9e.tailscale.com,🎯 全球直连
+- DOMAIN,derp9f.tailscale.com,🎯 全球直连
 - DST-PORT,7844,🎯 全球直连
 - SRC-PORT,41641,🎯 全球直连
 - IP-CIDR,108.174.48.100/32,🎯 全球直连,no-resolve
