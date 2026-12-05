@@ -3,7 +3,7 @@
 # rules = 源文件 prepend-rules + 同一模板 clash/Custom_Clash.ini 经 subconverter 展开的完整订阅规则。
 # Clash Mi 的 YAML 覆写对列表整体替换，所以这里的 rules 会替换订阅 rules，等效于把 prepend-rules 放到最前。
 # 注意：find-process-mode 会被 Clash Mi「核心设置 → 进程匹配模式」再覆盖，每台机器需在 App 里设为 always。
-# 订阅：1846 条，前置：63 条，合计：1909 条
+# 订阅：1853 条，前置：63 条，合计：1916 条
 ipv6: false
 find-process-mode: always
 external-ui-url: ''
@@ -850,6 +850,7 @@ rules:
 - DOMAIN-SUFFIX,goalmapapp.com,🎯 全球直连
 - DOMAIN-SUFFIX,goka.top,🎯 全球直连
 - DOMAIN-SUFFIX,gongxiangjizhang.com,🎯 全球直连
+- DOMAIN-SUFFIX,gonkamasn.com,🎯 全球直连
 - DOMAIN-SUFFIX,goodq.top,🎯 全球直连
 - DOMAIN-SUFFIX,goofish.pro,🎯 全球直连
 - DOMAIN-SUFFIX,googoc.com,🎯 全球直连
@@ -905,6 +906,7 @@ rules:
 - DOMAIN-SUFFIX,haojieyun.com,🎯 全球直连
 - DOMAIN-SUFFIX,haoxueche.com,🎯 全球直连
 - DOMAIN-SUFFIX,harbourmooc.com,🎯 全球直连
+- DOMAIN-SUFFIX,haruhana.icu,🎯 全球直连
 - DOMAIN-SUFFIX,hbcof.com,🎯 全球直连
 - DOMAIN-SUFFIX,hbctic.com,🎯 全球直连
 - DOMAIN-SUFFIX,hbymfswz.com,🎯 全球直连
@@ -1208,6 +1210,7 @@ rules:
 - DOMAIN-SUFFIX,mytentv.com,🎯 全球直连
 - DOMAIN-SUFFIX,myviewcloud.com,🎯 全球直连
 - DOMAIN-SUFFIX,mzbcars.com,🎯 全球直连
+- DOMAIN-SUFFIX,n5m2m.cc,🎯 全球直连
 - DOMAIN-SUFFIX,naitanghuyu.com,🎯 全球直连
 - DOMAIN-SUFFIX,naixi.com,🎯 全球直连
 - DOMAIN-SUFFIX,nanhuabx.com,🎯 全球直连
@@ -1227,6 +1230,7 @@ rules:
 - DOMAIN-SUFFIX,nn.ci,🎯 全球直连
 - DOMAIN-SUFFIX,no-mad-sub.one,🎯 全球直连
 - DOMAIN-SUFFIX,nodcloud.com,🎯 全球直连
+- DOMAIN-SUFFIX,noth.me,🎯 全球直连
 - DOMAIN-SUFFIX,noyer.eu.org,🎯 全球直连
 - DOMAIN-SUFFIX,nq6jitu4y.com,🎯 全球直连
 - DOMAIN-SUFFIX,nuanxinhm.com,🎯 全球直连
@@ -1315,6 +1319,7 @@ rules:
 - DOMAIN-SUFFIX,qinglue.com,🎯 全球直连
 - DOMAIN-SUFFIX,qiongshu.net,🎯 全球直连
 - DOMAIN-SUFFIX,qiuquan.org,🎯 全球直连
+- DOMAIN-SUFFIX,qjfyx.com,🎯 全球直连
 - DOMAIN-SUFFIX,qjmotorlink.com,🎯 全球直连
 - DOMAIN-SUFFIX,qmeng.top,🎯 全球直连
 - DOMAIN-SUFFIX,qmpx.net,🎯 全球直连
@@ -1492,6 +1497,7 @@ rules:
 - DOMAIN-SUFFIX,tracker.ink,🎯 全球直连
 - DOMAIN-SUFFIX,trjho.com,🎯 全球直连
 - DOMAIN-SUFFIX,ts3.ink,🎯 全球直连
+- DOMAIN-SUFFIX,ttcl.top,🎯 全球直连
 - DOMAIN-SUFFIX,ttshitu.com,🎯 全球直连
 - DOMAIN-SUFFIX,tualatin.club,🎯 全球直连
 - DOMAIN-SUFFIX,tulipsport.com,🎯 全球直连
@@ -1689,6 +1695,7 @@ rules:
 - DOMAIN-SUFFIX,yunzuoye.net,🎯 全球直连
 - DOMAIN-SUFFIX,yx007.com,🎯 全球直连
 - DOMAIN-SUFFIX,yydsys.de,🎯 全球直连
+- DOMAIN-SUFFIX,yylit.com,🎯 全球直连
 - DOMAIN-SUFFIX,yyshub.top,🎯 全球直连
 - DOMAIN-SUFFIX,yyxdmn.com,🎯 全球直连
 - DOMAIN-SUFFIX,yzcsoft.com,🎯 全球直连
