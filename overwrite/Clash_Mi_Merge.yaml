@@ -3,7 +3,7 @@
 # rules = 源文件 prepend-rules + 同一模板 clash/Custom_Clash.ini 经 subconverter 展开的完整订阅规则。
 # Clash Mi 的 YAML 覆写对列表整体替换，所以这里的 rules 会替换订阅 rules，等效于把 prepend-rules 放到最前。
 # 注意：find-process-mode 会被 Clash Mi「核心设置 → 进程匹配模式」再覆盖，每台机器需在 App 里设为 always。
-# 订阅：1853 条，前置：63 条，合计：1916 条
+# 订阅：1856 条，前置：63 条，合计：1919 条
 ipv6: false
 find-process-mode: always
 external-ui-url: ''
@@ -418,6 +418,7 @@ rules:
 - DOMAIN-SUFFIX,373979.cc,🎯 全球直连
 - DOMAIN-SUFFIX,37rk0rihje.com,🎯 全球直连
 - DOMAIN-SUFFIX,3ced.top,🎯 全球直连
+- DOMAIN-SUFFIX,3cfood.com,🎯 全球直连
 - DOMAIN-SUFFIX,3d-apollo.com,🎯 全球直连
 - DOMAIN-SUFFIX,3dwhere.com,🎯 全球直连
 - DOMAIN-SUFFIX,3gxk.net,🎯 全球直连
@@ -1080,6 +1081,7 @@ rules:
 - DOMAIN-SUFFIX,kelexuexi.com,🎯 全球直连
 - DOMAIN-SUFFIX,keyoo.com,🎯 全球直连
 - DOMAIN-SUFFIX,kgithub.com,🎯 全球直连
+- DOMAIN-SUFFIX,kingfeer.com,🎯 全球直连
 - DOMAIN-SUFFIX,kiwiot.com,🎯 全球直连
 - DOMAIN-SUFFIX,kke.com.hk,🎯 全球直连
 - DOMAIN-SUFFIX,kkmmy.com,🎯 全球直连
@@ -1409,6 +1411,7 @@ rules:
 - DOMAIN-SUFFIX,socbro.com,🎯 全球直连
 - DOMAIN-SUFFIX,sofan.in,🎯 全球直连
 - DOMAIN-SUFFIX,sollin.top,🎯 全球直连
+- DOMAIN-SUFFIX,soofun.online,🎯 全球直连
 - DOMAIN-SUFFIX,soulteary.com,🎯 全球直连
 - DOMAIN-SUFFIX,spisec.com,🎯 全球直连
 - DOMAIN-SUFFIX,spst1.com,🎯 全球直连
