@@ -3,7 +3,7 @@
 # rules = 源文件 prepend-rules + 同一模板 clash/Custom_Clash.ini 经 subconverter 展开的完整订阅规则。
 # Clash Mi 的 YAML 覆写对列表整体替换，所以这里的 rules 会替换订阅 rules，等效于把 prepend-rules 放到最前。
 # 注意：find-process-mode 会被 Clash Mi「核心设置 → 进程匹配模式」再覆盖，每台机器需在 App 里设为 always。
-# 订阅：1856 条，前置：63 条，合计：1919 条
+# 订阅：1861 条，前置：63 条，合计：1924 条
 ipv6: false
 find-process-mode: always
 external-ui-url: ''
@@ -660,6 +660,7 @@ rules:
 - DOMAIN-SUFFIX,cloudseekr.com,🎯 全球直连
 - DOMAIN-SUFFIX,cmbc.run,🎯 全球直连
 - DOMAIN-SUFFIX,cmhk.com,🎯 全球直连
+- DOMAIN-SUFFIX,cmrh.com,🎯 全球直连
 - DOMAIN-SUFFIX,cn-music.mefun.vip,🎯 全球直连
 - DOMAIN-SUFFIX,cnb.space,🎯 全球直连
 - DOMAIN-SUFFIX,cocav.com,🎯 全球直连
@@ -677,6 +678,7 @@ rules:
 - DOMAIN-SUFFIX,cqnbmarathon.com,🎯 全球直连
 - DOMAIN-SUFFIX,crrcgo.cc,🎯 全球直连
 - DOMAIN-SUFFIX,crtyhr.com,🎯 全球直连
+- DOMAIN-SUFFIX,csasnet.net,🎯 全球直连
 - DOMAIN-SUFFIX,csqaq.com,🎯 全球直连
 - DOMAIN-SUFFIX,csrqoa.com,🎯 全球直连
 - DOMAIN-SUFFIX,ctzpj.com,🎯 全球直连
@@ -1206,6 +1208,7 @@ rules:
 - DOMAIN-SUFFIX,mulingyuer.com,🎯 全球直连
 - DOMAIN-SUFFIX,myfenghua.com,🎯 全球直连
 - DOMAIN-SUFFIX,mykuaidi.com,🎯 全球直连
+- DOMAIN-SUFFIX,mynocode.host,🎯 全球直连
 - DOMAIN-SUFFIX,myrny.xin,🎯 全球直连
 - DOMAIN-SUFFIX,myshopex.com,🎯 全球直连
 - DOMAIN-SUFFIX,mystery0.vip,🎯 全球直连
@@ -1670,6 +1673,7 @@ rules:
 - DOMAIN-SUFFIX,yicaiykt.com,🎯 全球直连
 - DOMAIN-SUFFIX,yikeapi.com,🎯 全球直连
 - DOMAIN-SUFFIX,yingshi.dog,🎯 全球直连
+- DOMAIN-SUFFIX,yinuofuli.com,🎯 全球直连
 - DOMAIN-SUFFIX,yishares.com,🎯 全球直连
 - DOMAIN-SUFFIX,yiso.fun,🎯 全球直连
 - DOMAIN-SUFFIX,yixc.com,🎯 全球直连
@@ -1684,6 +1688,7 @@ rules:
 - DOMAIN-SUFFIX,yojoy.vip,🎯 全球直连
 - DOMAIN-SUFFIX,yongyu.xyz,🎯 全球直连
 - DOMAIN-SUFFIX,yooc.me,🎯 全球直连
+- DOMAIN-SUFFIX,yoouxuan.com,🎯 全球直连
 - DOMAIN-SUFFIX,youkuimg.icu,🎯 全球直连
 - DOMAIN-SUFFIX,youqian.pro,🎯 全球直连
 - DOMAIN-SUFFIX,youzhiyouxing.com,🎯 全球直连
