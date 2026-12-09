@@ -104,6 +104,10 @@ ops:
       ruleset=📁 文件传输,[]DOMAIN-SUFFIX,googledrive.com
       ruleset=📁 文件传输,[]DOMAIN-SUFFIX,docs.google.com
       ruleset=📁 文件传输,[]DOMAIN-KEYWORD,googledrive
+      ; Google Drive 客户端（DriveFS）真实同步端点，不走 geosite google
+      ruleset=📁 文件传输,[]DOMAIN-SUFFIX,drivefrontend-pa.googleapis.com
+      ruleset=📁 文件传输,[]DOMAIN-SUFFIX,signaler-pa.googleapis.com
+      ruleset=📁 文件传输,[]DOMAIN-SUFFIX,signaler-pa.clients6.google.com
       ;自定义加入规则
       ruleset=🎯 全球直连,[]DOMAIN,homebistro.bigrich.cc
       ruleset=🚀 手动选择,[]DOMAIN-SUFFIX,bigrich.cc
