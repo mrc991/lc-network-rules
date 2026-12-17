@@ -3,7 +3,7 @@
 # rules = 源文件 prepend-rules + 同一模板 clash/Custom_Clash.ini 经 subconverter 展开的完整订阅规则。
 # Clash Mi 的 YAML 覆写对列表整体替换，所以这里的 rules 会替换订阅 rules，等效于把 prepend-rules 放到最前。
 # 注意：find-process-mode 会被 Clash Mi「核心设置 → 进程匹配模式」再覆盖，每台机器需在 App 里设为 always。
-# 订阅：1935 条，前置：63 条，合计：1998 条
+# 订阅：1939 条，前置：63 条，合计：2002 条
 ipv6: false
 find-process-mode: always
 external-ui-url: ''
@@ -675,6 +675,7 @@ rules:
 - DOMAIN-SUFFIX,clivia.fun,🎯 全球直连
 - DOMAIN-SUFFIX,cloudllll.com,🎯 全球直连
 - DOMAIN-SUFFIX,cloudseekr.com,🎯 全球直连
+- DOMAIN-SUFFIX,cloudservice.games,🎯 全球直连
 - DOMAIN-SUFFIX,cmbc.run,🎯 全球直连
 - DOMAIN-SUFFIX,cmhk.com,🎯 全球直连
 - DOMAIN-SUFFIX,cmrh.com,🎯 全球直连
@@ -1144,6 +1145,7 @@ rules:
 - DOMAIN-SUFFIX,leelen.com,🎯 全球直连
 - DOMAIN-SUFFIX,letaoedu.com,🎯 全球直连
 - DOMAIN-SUFFIX,letnovel3.com,🎯 全球直连
+- DOMAIN-SUFFIX,leux.cc,🎯 全球直连
 - DOMAIN-SUFFIX,leux.net,🎯 全球直连
 - DOMAIN-SUFFIX,lezuan6.com,🎯 全球直连
 - DOMAIN-SUFFIX,lfdapengu.com,🎯 全球直连
@@ -1518,6 +1520,7 @@ rules:
 - DOMAIN-SUFFIX,tcp.pub,🎯 全球直连
 - DOMAIN-SUFFIX,tcp5.com,🎯 全球直连
 - DOMAIN-SUFFIX,tcy365.net,🎯 全球直连
+- DOMAIN-SUFFIX,tdp.fan,🎯 全球直连
 - DOMAIN-SUFFIX,tdrgame.top,🎯 全球直连
 - DOMAIN-SUFFIX,teoyouth.com,🎯 全球直连
 - DOMAIN-SUFFIX,terra-master.com,🎯 全球直连
@@ -1563,6 +1566,7 @@ rules:
 - DOMAIN-SUFFIX,ttcl.top,🎯 全球直连
 - DOMAIN-SUFFIX,ttshitu.com,🎯 全球直连
 - DOMAIN-SUFFIX,tualatin.club,🎯 全球直连
+- DOMAIN-SUFFIX,tuihaowu.com,🎯 全球直连
 - DOMAIN-SUFFIX,tulipsport.com,🎯 全球直连
 - DOMAIN-SUFFIX,tumukaoyan.com,🎯 全球直连
 - DOMAIN-SUFFIX,tuxing.art,🎯 全球直连
