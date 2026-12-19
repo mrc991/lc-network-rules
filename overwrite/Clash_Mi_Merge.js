@@ -5,6 +5,8 @@
 // 语义：与 YAML 覆写一致（字典深合并，列表/标量整体替换），另把 LC_PREPEND_RULES 插到 rules 最前。
 var LC_PATCH = {
   "ipv6": false,
+  "allow-lan": false,
+  "bind-address": "127.0.0.1",
   "find-process-mode": "always",
   "external-ui-url": "",
   "global-client-fingerprint": "chrome",
@@ -26,15 +28,15 @@ var LC_PATCH = {
       "223.5.5.5"
     ],
     "nameserver": [
-      "223.5.5.5",
-      "119.29.29.29"
+      "https://223.5.5.5/dns-query",
+      "https://1.12.12.12/dns-query"
     ],
     "fallback": [],
     "respect-rules": true,
     "nameserver-policy": {
       "geosite:cn": [
-        "223.5.5.5",
-        "119.29.29.29"
+        "https://223.5.5.5/dns-query",
+        "https://1.12.12.12/dns-query"
       ],
       "geosite:geolocation-!cn": [
         "https://1.1.1.1/dns-query",
@@ -42,8 +44,8 @@ var LC_PATCH = {
       ]
     },
     "proxy-server-nameserver": [
-      "223.5.5.5",
-      "119.29.29.29"
+      "https://223.5.5.5/dns-query",
+      "https://1.12.12.12/dns-query"
     ],
     "fake-ip-filter": [
       "+.qpic.cn",
@@ -279,7 +281,14 @@ var LC_PATCH = {
     "auto-detect-interface": true,
     "disable-icmp-forwarding": false,
     "auto-route": true,
-    "mtu": 1420
+    "mtu": 1420,
+    "route-exclude-address": [
+      "100.64.0.0/10",
+      "fd7a:115c:a1e0::/48",
+      "192.168.0.0/16",
+      "10.0.0.0/8",
+      "172.16.0.0/12"
+    ]
   },
   "sniffer": {
     "enable": true,
@@ -323,6 +332,41 @@ var LC_PATCH = {
 };
 var LC_PREPEND_RULES = [
   "AND,((NETWORK,udp),(DST-PORT,443)),REJECT",
+  "DOMAIN-REGEX,^stun[0-9]*\\.l\\.google\\.com$,REJECT",
+  "DOMAIN-SUFFIX,stun.cloudflare.com,REJECT",
+  "DOMAIN-SUFFIX,stun.twilio.com,REJECT",
+  "DOMAIN-SUFFIX,turn.twilio.com,REJECT",
+  "DOMAIN-SUFFIX,stunserver.org,REJECT",
+  "DOMAIN-SUFFIX,stun.stunprotocol.org,REJECT",
+  "DOMAIN-SUFFIX,stun.voip.blackberry.com,REJECT",
+  "DOMAIN-SUFFIX,stun.relay.metered.ca,REJECT",
+  "DOMAIN-SUFFIX,stun.sipgate.net,REJECT",
+  "DOMAIN-SUFFIX,stun.antisip.com,REJECT",
+  "DOMAIN-SUFFIX,stun.freeswitch.org,REJECT",
+  "DOMAIN-SUFFIX,stun.voipstunt.com,REJECT",
+  "DOMAIN-SUFFIX,stun.voipbuster.com,REJECT",
+  "DOMAIN-SUFFIX,stun.voipcheap.com,REJECT",
+  "DOMAIN-SUFFIX,stun.voipdiscount.com,REJECT",
+  "DOMAIN-SUFFIX,stun.voipraider.com,REJECT",
+  "DOMAIN-SUFFIX,stun.voipzoom.com,REJECT",
+  "DOMAIN-SUFFIX,stun.voiparound.com,REJECT",
+  "DOMAIN-SUFFIX,stun.voippro.com,REJECT",
+  "DOMAIN-SUFFIX,stun.voipgain.com,REJECT",
+  "DOMAIN-SUFFIX,stun.voipinfocenter.com,REJECT",
+  "DOMAIN-SUFFIX,stun.ekiga.net,REJECT",
+  "DOMAIN-SUFFIX,stun.ideasip.com,REJECT",
+  "DOMAIN-SUFFIX,stun.counterpath.com,REJECT",
+  "DOMAIN-SUFFIX,stun.zoiper.com,REJECT",
+  "DOMAIN-SUFFIX,stun.telnyx.com,REJECT",
+  "DOMAIN-SUFFIX,stun.1und1.de,REJECT",
+  "DOMAIN-SUFFIX,stun.t-online.de,REJECT",
+  "DOMAIN-SUFFIX,stun.schlund.de,REJECT",
+  "DOMAIN-SUFFIX,stun.sipnet.net,REJECT",
+  "DOMAIN-SUFFIX,stun.siptrunk.com,REJECT",
+  "DOMAIN-SUFFIX,stun.phone.com,REJECT",
+  "DOMAIN-SUFFIX,stun.peethultra.be,REJECT",
+  "DOMAIN-SUFFIX,stun.voxgratia.org,REJECT",
+  "DOMAIN-SUFFIX,stun.netappel.com,REJECT",
   "PROCESS-NAME,cloud-drive-daemon,DIRECT",
   "PROCESS-NAME,cloud-drive-connect,DIRECT",
   "PROCESS-NAME,cloud-drive-ui,DIRECT",
