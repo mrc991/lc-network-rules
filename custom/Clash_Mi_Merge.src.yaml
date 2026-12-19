@@ -10,6 +10,48 @@
 # find-process-mode 会被 Clash Mi「核心设置 → 进程匹配模式」再覆盖，每台机器需在 App 里设为 always。
 prepend-rules:
   - "AND,((NETWORK,udp),(DST-PORT,443)),REJECT"
+  # WebRTC 公网 STUN：直接 REJECT，防止暴露真实出口 IP（紧跟 QUIC 拦截，置于所有 DIRECT 规则之前）。
+  # 根因：节点均为 Vless udp:false，mihomo 在规则匹配到不支持 UDP 的代理时会 continue，
+  # 最终落入 `return proxies["DIRECT"], nil, nil`（连接里 rule 为空、chains=[DIRECT]），
+  # 且 fake-ip-filter 里 stun.* 仍被解析成真实 IP。因此「走代理组」无效（同样回退 DIRECT），
+  # 必须显式 REJECT；REJECT 支持 UDP（UDP/443 QUIC 规则同理）。
+  # 只按公网 STUN 域名匹配，不含 tailscale（其 DERP/STUN 主机名 derp*.tailscale.com 无 stun 关键字），
+  # 不含国内 STUN（stun.qq.com / stun.miwifi.com）与 Syncthing（stun.syncthing.net）。
+  - "DOMAIN-REGEX,^stun[0-9]*\\.l\\.google\\.com$,REJECT"
+  - "DOMAIN-SUFFIX,stun.cloudflare.com,REJECT"
+  - "DOMAIN-SUFFIX,stun.twilio.com,REJECT"
+  - "DOMAIN-SUFFIX,turn.twilio.com,REJECT"
+  - "DOMAIN-SUFFIX,stunserver.org,REJECT"
+  - "DOMAIN-SUFFIX,stun.stunprotocol.org,REJECT"
+  - "DOMAIN-SUFFIX,stun.voip.blackberry.com,REJECT"
+  - "DOMAIN-SUFFIX,stun.relay.metered.ca,REJECT"
+  - "DOMAIN-SUFFIX,stun.sipgate.net,REJECT"
+  - "DOMAIN-SUFFIX,stun.antisip.com,REJECT"
+  - "DOMAIN-SUFFIX,stun.freeswitch.org,REJECT"
+  - "DOMAIN-SUFFIX,stun.voipstunt.com,REJECT"
+  - "DOMAIN-SUFFIX,stun.voipbuster.com,REJECT"
+  - "DOMAIN-SUFFIX,stun.voipcheap.com,REJECT"
+  - "DOMAIN-SUFFIX,stun.voipdiscount.com,REJECT"
+  - "DOMAIN-SUFFIX,stun.voipraider.com,REJECT"
+  - "DOMAIN-SUFFIX,stun.voipzoom.com,REJECT"
+  - "DOMAIN-SUFFIX,stun.voiparound.com,REJECT"
+  - "DOMAIN-SUFFIX,stun.voippro.com,REJECT"
+  - "DOMAIN-SUFFIX,stun.voipgain.com,REJECT"
+  - "DOMAIN-SUFFIX,stun.voipinfocenter.com,REJECT"
+  - "DOMAIN-SUFFIX,stun.ekiga.net,REJECT"
+  - "DOMAIN-SUFFIX,stun.ideasip.com,REJECT"
+  - "DOMAIN-SUFFIX,stun.counterpath.com,REJECT"
+  - "DOMAIN-SUFFIX,stun.zoiper.com,REJECT"
+  - "DOMAIN-SUFFIX,stun.telnyx.com,REJECT"
+  - "DOMAIN-SUFFIX,stun.1und1.de,REJECT"
+  - "DOMAIN-SUFFIX,stun.t-online.de,REJECT"
+  - "DOMAIN-SUFFIX,stun.schlund.de,REJECT"
+  - "DOMAIN-SUFFIX,stun.sipnet.net,REJECT"
+  - "DOMAIN-SUFFIX,stun.siptrunk.com,REJECT"
+  - "DOMAIN-SUFFIX,stun.phone.com,REJECT"
+  - "DOMAIN-SUFFIX,stun.peethultra.be,REJECT"
+  - "DOMAIN-SUFFIX,stun.voxgratia.org,REJECT"
+  - "DOMAIN-SUFFIX,stun.netappel.com,REJECT"
   # Synology Drive / QuickConnect / 家 NAS：强制直连（避免 Fake-IP / 代理打断 QC）
   - "PROCESS-NAME,cloud-drive-daemon,DIRECT"
   - "PROCESS-NAME,cloud-drive-connect,DIRECT"
@@ -82,6 +124,9 @@ prepend-rules:
 
 # 1. 客户端与连接存活优化（各端统一关闭 IPv6，避免运营商 IPv6 DNS 旁路）
 ipv6: false
+# 关闭局域网开放代理（原 allow-lan: true + bind-address: '*' + 空认证，7890/7891 对 LAN/Tailscale 裸奔）
+allow-lan: false
+bind-address: 127.0.0.1
 # 进程规则（AnyDesk / Synology Drive）要能命中，不能是 off
 find-process-mode: always
 external-ui-url: ""
@@ -89,7 +134,8 @@ global-client-fingerprint: chrome
 keep-alive-idle: 30
 keep-alive-interval: 30
 
-# 2. 核心 DNS 策略（对齐 MT6000 稳定版架构：Fake-IP + respect-rules + 国内 UDP / 海外 DoH）
+# 2. 核心 DNS 策略（Fake-IP + respect-rules + 国内 DoH / 海外 DoH）
+# 国内 DNS 从明文 UDP（223.5.5.5 / 119.29.29.29，可被链路窃听）升级为 DoH；default-nameserver 保留纯 IP（仅用于解析 DoH 主机名，防鸡生蛋）。
 dns:
   enable: true
   prefer-h3: false
@@ -105,20 +151,20 @@ dns:
     - 119.29.29.29
     - 223.5.5.5
   nameserver:
-    - 223.5.5.5
-    - 119.29.29.29
+    - https://223.5.5.5/dns-query
+    - https://1.12.12.12/dns-query
   fallback: []
   respect-rules: true
   nameserver-policy:
     'geosite:cn':
-      - 223.5.5.5
-      - 119.29.29.29
+      - https://223.5.5.5/dns-query
+      - https://1.12.12.12/dns-query
     'geosite:geolocation-!cn':
       - https://1.1.1.1/dns-query
       - https://dns.google/dns-query
   proxy-server-nameserver:
-    - 223.5.5.5
-    - 119.29.29.29
+    - https://223.5.5.5/dns-query
+    - https://1.12.12.12/dns-query
 
   # Fake-IP 白名单（四端全量并集，强制真实 IP 解析）
   fake-ip-filter:
@@ -354,6 +400,13 @@ tun:
   disable-icmp-forwarding: false
   auto-route: true
   mtu: 1420
+  # 显式排除 Tailscale / 局域网 / 私有网段，避免 TUN 抢占 Tailscale 与内网流量
+  route-exclude-address:
+    - 100.64.0.0/10
+    - fd7a:115c:a1e0::/48
+    - 192.168.0.0/16
+    - 10.0.0.0/8
+    - 172.16.0.0/12
 
 # 4. 流量嗅探（三台路由与客户端统一参数与 skip-domain 并集）
 sniffer:

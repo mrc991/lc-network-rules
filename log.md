@@ -154,3 +154,18 @@
 - 是否已推送远端：否（等待 LC 确认后再推送/开 PR）。
 - 跨仓库联动影响：无（未改动 MT6000 路由器；本机 Clash Mi 待远端更新后自动拉取覆写）。
 - 可迁移经验：无
+
+## 2026-12-19（Clash Mi 安全加固：关闭开放代理 / 封堵 STUN 泄露 / TUN 排除 Tailscale / 国内 DNS 升级 DoH）
+
+- 任务目标：零中断加固 Clash Mi 覆写，消除 LAN 端口裸奔、WebRTC STUN 暴露真实 ISP、TUN 未显式排除 Tailscale/内网、国内 DNS 明文 UDP 四类风险。
+- 分支名：`fix/vpn-security-hardening`（PR #14，未合并）。
+- 修改文件：`custom/Clash_Mi_Merge.src.yaml`、`scripts/tests.py`、`log.md`，生成物 `overwrite/Clash_Mi_Merge.yaml`、`overwrite/Clash_Mi_Merge.js`。
+- 改动内容与原因：
+  - `allow-lan: false` + `bind-address: 127.0.0.1`（原 `allow-lan: true` / `bind-address: '*'` / 空认证，7890/7891 对 LAN/Tailscale 开放）。
+  - prepend-rules 顶部（QUIC 拦截之后、所有 DIRECT 之前）显式 `REJECT` 公网 STUN 域名（`DOMAIN-REGEX,^stun[0-9]*\.l\.google\.com$`、`stun.cloudflare.com`、`stun.twilio.com`、`stun.voipstunt.com` 等 34 条）；根因是节点均 `udp:false`，mihomo 命中不支持 UDP 的代理会 continue 并回退 `DIRECT`（连接 rule 为空、chains=[DIRECT]），且本机 fake-ip-filter 仍把 `stun.*` 解析为真实 IP；不含 Tailscale（DERP 主机名 `derp*.tailscale.com` 无 stun 关键字）、国内 STUN（stun.qq.com / stun.miwifi.com）与 Syncthing（stun.syncthing.net）。
+  - `tun.route-exclude-address` 补齐 `100.64.0.0/10`、`fd7a:115c:a1e0::/48`、`192.168.0.0/16`、`10.0.0.0/8`、`172.16.0.0/12`。
+  - `dns.nameserver` / `proxy-server-nameserver` / `nameserver-policy geosite:cn` 升级为 `https://223.5.5.5/dns-query`、`https://1.12.12.12/dns-query`；`default-nameserver` 保留纯 IP；`respect-rules: true` 与 QUIC 拦截保持不变。
+- 验证命令及结果：`python3 scripts/build.py`、`python3 scripts/tests.py`（9 项 all passed）、`git diff --check`、脱敏扫描通过；Clash Mi 覆写规则 2020 条（前置 74 + 订阅 1946）。
+- 是否已推送远端：已推送分支并创建 PR #14（未合并）。
+- 跨仓库联动影响：MT6000 OpenClash 不随覆写自动更新，需另行同步（国内 DoH、STUN 规则）。
+- 可迁移经验：`[Cue: mihomo 节点 udp:false 且 TUN 流量命中代理组] -> [Lesson: mihomo 会跳过不支持 UDP 的代理并最终回退 DIRECT（rule 为空），WebRTC STUN 防泄露必须显式 REJECT，不能指望走代理组]`

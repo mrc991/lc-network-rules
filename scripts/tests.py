@@ -229,9 +229,40 @@ def test_overwrites() -> None:
         _fail("Clash Mi dns.fallback must be empty")
     if mi.get("find-process-mode") != "always":
         _fail("Clash Mi find-process-mode must be always so PROCESS-NAME rules hit")
+    # 安全加固：关闭局域网开放代理、TUN 排除 Tailscale/内网、STUN 前置 REJECT、国内 DoH
+    if mi.get("allow-lan") is not False:
+        _fail("Clash Mi allow-lan must be false (no LAN-open proxy)")
+    if mi.get("bind-address") != "127.0.0.1":
+        _fail("Clash Mi bind-address must be 127.0.0.1")
+    excl = mi["tun"].get("route-exclude-address") or []
+    for cidr in ("100.64.0.0/10", "fd7a:115c:a1e0::/48", "192.168.0.0/16", "10.0.0.0/8", "172.16.0.0/12"):
+        if cidr not in excl:
+            _fail(f"Clash Mi tun.route-exclude-address missing {cidr}")
+    dns = mi["dns"]
+    for key in ("nameserver", "proxy-server-nameserver"):
+        for ns in dns.get(key) or []:
+            if not str(ns).startswith("https://"):
+                _fail(f"Clash Mi dns.{key} must use DoH: {ns}")
+    for ns in (dns.get("nameserver-policy") or {}).get("geosite:cn", []):
+        if not str(ns).startswith("https://"):
+            _fail(f"Clash Mi dns.nameserver-policy geosite:cn must use DoH: {ns}")
+    for ns in dns.get("default-nameserver") or []:
+        if str(ns).startswith("https://"):
+            _fail(f"Clash Mi dns.default-nameserver must stay plain IP: {ns}")
+    if dns.get("respect-rules") is not True:
+        _fail("Clash Mi dns.respect-rules must be true")
     if "rule-providers" in mi:
         _fail("Clash Mi must not carry AdBlock rule-providers")
     rules = mi.get("prepend-rules") or []
+    stun_idx = [i for i, r in enumerate(rules) if "stun" in r.lower() and r.endswith(",REJECT")]
+    if not stun_idx or any(rules[i].split(",")[0] == "DOMAIN-KEYWORD" and "stun" in rules[i].lower() for i in range(len(rules))):
+        _fail("Clash Mi prepend-rules must REJECT public STUN domains explicitly (no broad DOMAIN-KEYWORD stun)")
+    if stun_idx[0] != 1 or rules[0] != "AND,((NETWORK,udp),(DST-PORT,443)),REJECT":
+        _fail("STUN REJECT rules must sit right after the QUIC REJECT rule, before every DIRECT rule")
+    if not any("stun[0-9]*\\.l\\.google\\.com" in r for r in rules):
+        _fail("Clash Mi prepend-rules missing stun.l.google.com REJECT")
+    if any("tailscale" in r.lower() and "stun" in r.lower() for r in rules):
+        _fail("STUN REJECT rules must not touch Tailscale")
     for bad in ("RULE-SET,lc-adblock-domain,REJECT", "RULE-SET,lc-adblock-ip,REJECT,no-resolve"):
         if bad in rules:
             _fail(f"Clash Mi prepend-rules must not carry removed AdBlock rule {bad}")
