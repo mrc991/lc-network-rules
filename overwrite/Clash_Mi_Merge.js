@@ -17,6 +17,7 @@ var LC_PATCH = {
     "ipv6-timeout": 300,
     "enhanced-mode": "fake-ip",
     "fake-ip-range": "198.18.0.1/16",
+    "fake-ip-range6": "2001:2::1/64",
     "fake-ip-filter-mode": "blacklist",
     "cache-algorithm": "arc",
     "default-nameserver": [
@@ -270,6 +271,7 @@ var LC_PATCH = {
     "inet4-address": [
       "172.19.0.1/30"
     ],
+    "inet6-address": [],
     "dns-hijack": [
       "any:53"
     ],

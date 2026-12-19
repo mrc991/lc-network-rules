@@ -142,3 +142,15 @@
 - **是否已推送远端**：否（本地功能分支已提交，待 LC 确认后推送并同步清理 `.github/workflows/build.yml` 中两处 `adblock` 引用）。
 - **跨仓库联动影响**：无（Shadowrocket 广告拦截保留未删）。
 - **可迁移经验**：`[Cue: OpenClash 与 MerlinClash 多路由共用同一套 Mihomo 规则与 DNS 策略] -> [Lesson: 两类插件底层均为 Mihomo Meta v1.19+，仅需按各路由 WAN 口替换 nameserver 的上游网关 DNS，其余 respect-rules、nameserver-policy、217 条 fake-ip-filter、sniffer 与 QUIC 拦截可完全统一]`
+
+
+## 2026-12-19（Clash Mi Fake-IP IPv6 防御性规范与 Chrome LNA 适配）
+
+- 任务目标：为 Clash Mi 覆写补充 IPv6 Fake-IP 标准段，显式关闭 TUN IPv6 地址，避免后续开启 IPv6 时落入 Mihomo 默认 `fc00::/18` / `fdfe:dcba:9876::1/64` 触发 Chrome Local Network Access 拦截。
+- 分支名：`fix/fakeip-chrome-lna`（本地提交，未推送）。
+- 修改文件：`custom/Clash_Mi_Merge.src.yaml`、`overwrite/Clash_Mi_Merge.yaml`、`overwrite/Clash_Mi_Merge.js`、`log.md`。
+- 改动内容与原因：`custom/Clash_Mi_Merge.src.yaml` 的 `dns` 新增 `fake-ip-range6: 2001:2::1/64`，`tun` 新增 `inet6-address: []`；保留 `tun.inet4-address: 172.19.0.1/30` 不变。生成物由 `scripts/build.py` 同步刷新。原因：当前全链路 `ipv6: false`，新增项为防御性配置，确保未来启用 IPv6 时 FakeIP 使用 `2001:2::/48` 内地址且不引入 ULA 本地段。
+- 验证命令及结果：使用 `upstream.lock` 固定的上游文件运行 `python scripts/build.py` 成功；`python scripts/tests.py` 全部 9 项通过（`tests: all passed`）；`git diff --check` 无异常；`git diff` 仅含上述配置行与生成物对应行，无订阅链接、节点密码或 Token。
+- 是否已推送远端：否（等待 LC 确认后再推送/开 PR）。
+- 跨仓库联动影响：无（未改动 MT6000 路由器；本机 Clash Mi 待远端更新后自动拉取覆写）。
+- 可迁移经验：无
