@@ -3,7 +3,7 @@
 # rules = 源文件 prepend-rules + 同一模板 clash/Custom_Clash.ini 经 subconverter 展开的完整订阅规则。
 # Clash Mi 的 YAML 覆写对列表整体替换，所以这里的 rules 会替换订阅 rules，等效于把 prepend-rules 放到最前。
 # 注意：find-process-mode 会被 Clash Mi「核心设置 → 进程匹配模式」再覆盖，每台机器需在 App 里设为 always。
-# 订阅：1946 条，前置：98 条，合计：2044 条
+# 订阅：1948 条，前置：98 条，合计：2046 条
 ipv6: false
 allow-lan: false
 bind-address: 127.0.0.1
@@ -1173,6 +1173,7 @@ rules:
 - DOMAIN-SUFFIX,kke.com.hk,🎯 全球直连
 - DOMAIN-SUFFIX,kkmmy.com,🎯 全球直连
 - DOMAIN-SUFFIX,kldai.vip,🎯 全球直连
+- DOMAIN-SUFFIX,klw1.com,🎯 全球直连
 - DOMAIN-SUFFIX,kmeila.com,🎯 全球直连
 - DOMAIN-SUFFIX,koebpmhcce.com,🎯 全球直连
 - DOMAIN-SUFFIX,kuaicha888.com,🎯 全球直连
@@ -1372,6 +1373,7 @@ rules:
 - DOMAIN-SUFFIX,pcwatch.com,🎯 全球直连
 - DOMAIN-SUFFIX,pdf001.com,🎯 全球直连
 - DOMAIN-SUFFIX,pdhnx.com,🎯 全球直连
+- DOMAIN-SUFFIX,phd3wfh.com,🎯 全球直连
 - DOMAIN-SUFFIX,pheicloud.com,🎯 全球直连
 - DOMAIN-SUFFIX,piedaochuan.top,🎯 全球直连
 - DOMAIN-SUFFIX,pinshuke1.com,🎯 全球直连
