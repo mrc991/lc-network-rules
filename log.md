@@ -169,3 +169,17 @@
 - 是否已推送远端：已推送分支并创建 PR #14（未合并）。
 - 跨仓库联动影响：MT6000 OpenClash 不随覆写自动更新，需另行同步（国内 DoH、STUN 规则）。
 - 可迁移经验：`[Cue: mihomo 节点 udp:false 且 TUN 流量命中代理组] -> [Lesson: mihomo 会跳过不支持 UDP 的代理并最终回退 DIRECT（rule 为空），WebRTC STUN 防泄露必须显式 REJECT，不能指望走代理组]`
+
+## 2026-12-20（根治 STUN 泄露：移出公网 STUN fake-ip-filter 并改为正则拦截）
+
+- 任务目标：修复 PR #14 后仍存在未枚举公网 STUN（如 `stun.voip.aebc.com`）裸奔直连、以及公网 STUN 走真实 IP 导致域名规则落空泄露的问题。
+- 分支名：`fix/stun-fakeip-and-regex`
+- 修改文件：`custom/Clash_Mi_Merge.src.yaml`、`scripts/tests.py`、`log.md`，以及生成物 `overwrite/Clash_Mi_Merge.yaml`、`overwrite/Clash_Mi_Merge.js`。
+- 改动内容与原因：
+  - `prepend-rules` 紧跟 QUIC 拦截后，先放行国内/自用 STUN 白名单（`stun.qq.com`、`stun.miwifi.com`、`stun.syncthing.net` → `DIRECT`），再以 `DOMAIN-REGEX,^(stun[0-9]*|turn[0-9]*)\.,REJECT` + `DOMAIN-SUFFIX,stunserver.org,REJECT` 替代原 34 条手工枚举清单（不影响 Tailscale `derp*.tailscale.com`）。
+  - `dns.fake-ip-filter` 移出 8 条泛公网 STUN 项（`stun.l.google.com`、`stun.*.*`、`stun.*.*.*`、`+.stun.*.*`、`+.stun.*.*.*`、`+.stun.*.*.*.*`、`+.stun.*.*.*.*.*`、`global.stun.twilio.com`），仅保留 `stun.qq.com`、`stun.miwifi.com`、`stun.syncthing.net`、`+.stun.playstation.net` 与 Tailscale 原有 3 条，确保公网 STUN 走 Fake-IP 以保留域名元数据稳定命中 `REJECT`。
+  - `scripts/tests.py` 同步更新 STUN 顺序、正则与 `fake-ip-filter` 正反向断言。
+- 验证命令及结果：见 PR CI 与本地 `build.py` / `tests.py` 运行结果。
+- 是否已推送远端：随 PR 推送合并至 `main`。
+- 跨仓库联动影响：需在三台电脑刷新 `Clash_Mi_Merge.yaml` 并同步修正 Clash Mi 核心设置 `tun.route-exclude-address` 与 `find-process-mode`（路由器本次未同步）。
+- 可迁移经验：`[Cue: Fake-IP 模式下通过域名规则 REJECT 公网 STUN] -> [Lesson: 必须先将泛公网 STUN 域名移出 dns.fake-ip-filter，否则解析成真实 IP 后一旦绕过 DNS 劫持或缓存失效，Mihomo 连接元数据丢失域名会直接跳过 DOMAIN REJECT 回退 DIRECT]`

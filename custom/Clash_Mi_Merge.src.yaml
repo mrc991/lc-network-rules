@@ -10,48 +10,13 @@
 # find-process-mode 会被 Clash Mi「核心设置 → 进程匹配模式」再覆盖，每台机器需在 App 里设为 always。
 prepend-rules:
   - "AND,((NETWORK,udp),(DST-PORT,443)),REJECT"
-  # WebRTC 公网 STUN：直接 REJECT，防止暴露真实出口 IP（紧跟 QUIC 拦截，置于所有 DIRECT 规则之前）。
-  # 根因：节点均为 Vless udp:false，mihomo 在规则匹配到不支持 UDP 的代理时会 continue，
-  # 最终落入 `return proxies["DIRECT"], nil, nil`（连接里 rule 为空、chains=[DIRECT]），
-  # 且 fake-ip-filter 里 stun.* 仍被解析成真实 IP。因此「走代理组」无效（同样回退 DIRECT），
-  # 必须显式 REJECT；REJECT 支持 UDP（UDP/443 QUIC 规则同理）。
-  # 只按公网 STUN 域名匹配，不含 tailscale（其 DERP/STUN 主机名 derp*.tailscale.com 无 stun 关键字），
-  # 不含国内 STUN（stun.qq.com / stun.miwifi.com）与 Syncthing（stun.syncthing.net）。
-  - "DOMAIN-REGEX,^stun[0-9]*\\.l\\.google\\.com$,REJECT"
-  - "DOMAIN-SUFFIX,stun.cloudflare.com,REJECT"
-  - "DOMAIN-SUFFIX,stun.twilio.com,REJECT"
-  - "DOMAIN-SUFFIX,turn.twilio.com,REJECT"
+  # 国内与自用 STUN 白名单：保持真实 IP 直连（置于公网 STUN 拦截之前）
+  - "DOMAIN,stun.qq.com,DIRECT"
+  - "DOMAIN,stun.miwifi.com,DIRECT"
+  - "DOMAIN,stun.syncthing.net,DIRECT"
+  # WebRTC 公网 STUN/TURN 统一拦截（不依赖枚举清单；不影响 Tailscale derp*.tailscale.com）
+  - "DOMAIN-REGEX,^(stun[0-9]*|turn[0-9]*)\\.,REJECT"
   - "DOMAIN-SUFFIX,stunserver.org,REJECT"
-  - "DOMAIN-SUFFIX,stun.stunprotocol.org,REJECT"
-  - "DOMAIN-SUFFIX,stun.voip.blackberry.com,REJECT"
-  - "DOMAIN-SUFFIX,stun.relay.metered.ca,REJECT"
-  - "DOMAIN-SUFFIX,stun.sipgate.net,REJECT"
-  - "DOMAIN-SUFFIX,stun.antisip.com,REJECT"
-  - "DOMAIN-SUFFIX,stun.freeswitch.org,REJECT"
-  - "DOMAIN-SUFFIX,stun.voipstunt.com,REJECT"
-  - "DOMAIN-SUFFIX,stun.voipbuster.com,REJECT"
-  - "DOMAIN-SUFFIX,stun.voipcheap.com,REJECT"
-  - "DOMAIN-SUFFIX,stun.voipdiscount.com,REJECT"
-  - "DOMAIN-SUFFIX,stun.voipraider.com,REJECT"
-  - "DOMAIN-SUFFIX,stun.voipzoom.com,REJECT"
-  - "DOMAIN-SUFFIX,stun.voiparound.com,REJECT"
-  - "DOMAIN-SUFFIX,stun.voippro.com,REJECT"
-  - "DOMAIN-SUFFIX,stun.voipgain.com,REJECT"
-  - "DOMAIN-SUFFIX,stun.voipinfocenter.com,REJECT"
-  - "DOMAIN-SUFFIX,stun.ekiga.net,REJECT"
-  - "DOMAIN-SUFFIX,stun.ideasip.com,REJECT"
-  - "DOMAIN-SUFFIX,stun.counterpath.com,REJECT"
-  - "DOMAIN-SUFFIX,stun.zoiper.com,REJECT"
-  - "DOMAIN-SUFFIX,stun.telnyx.com,REJECT"
-  - "DOMAIN-SUFFIX,stun.1und1.de,REJECT"
-  - "DOMAIN-SUFFIX,stun.t-online.de,REJECT"
-  - "DOMAIN-SUFFIX,stun.schlund.de,REJECT"
-  - "DOMAIN-SUFFIX,stun.sipnet.net,REJECT"
-  - "DOMAIN-SUFFIX,stun.siptrunk.com,REJECT"
-  - "DOMAIN-SUFFIX,stun.phone.com,REJECT"
-  - "DOMAIN-SUFFIX,stun.peethultra.be,REJECT"
-  - "DOMAIN-SUFFIX,stun.voxgratia.org,REJECT"
-  - "DOMAIN-SUFFIX,stun.netappel.com,REJECT"
   # Synology Drive / QuickConnect / 家 NAS：强制直连（避免 Fake-IP / 代理打断 QC）
   - "PROCESS-NAME,cloud-drive-daemon,DIRECT"
   - "PROCESS-NAME,cloud-drive-connect,DIRECT"
@@ -261,6 +226,9 @@ dns:
     - '+.srv.nintendo.net'
     - '+.cdn.nintendo.net'
     - '+.stun.playstation.net'
+    - 'stun.qq.com'
+    - 'stun.miwifi.com'
+    - 'stun.syncthing.net'
     - 'xbox.*.*.microsoft.com'
     - 'xbox.*.microsoft.com'
     - '+.xboxlive.com'
@@ -298,7 +266,6 @@ dns:
     - '+.cloudpay.com.cn'
     - '+.services.googleapis.cn'
     - 'lens.l.google.com'
-    - 'stun.l.google.com'
     - 'na.b.g-tun.com'
     - '+.push.apple.com'
     - 'mesu.apple.com'
@@ -331,9 +298,6 @@ dns:
     - '+.n0808.com'
     - '+.uu.163.com'
     - 'ps.res.netease.com'
-    - 'stun.*.*'
-    - 'stun.*.*.*'
-    - '+.stun.*.*'
     - '+.pub.3gppnetwork.org'
     - 'proxy.golang.org'
     - 'router.asus.com'
@@ -350,16 +314,12 @@ dns:
     - 'cable.auth.com'
     - 'resolver1.opendns.com'
     - 'global.turn.twilio.com'
-    - 'global.stun.twilio.com'
     - 'app.yinxiang.com'
     - 'injections.adguard.org'
     - 'shark007.net'
     - '+.n.n.srv.nintendo.net'
     - '+.nintendowifi.net'
     - '*.*.xboxlive.com'
-    - '+.stun.*.*.*'
-    - '+.stun.*.*.*.*'
-    - '+.stun.*.*.*.*.*'
     - '+.router.asus.com'
     - 'heartbeat.belkin.com'
     - '+.mcdn.bilivideo.cn'
