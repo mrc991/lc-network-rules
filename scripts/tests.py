@@ -254,13 +254,21 @@ def test_overwrites() -> None:
     if "rule-providers" in mi:
         _fail("Clash Mi must not carry AdBlock rule-providers")
     rules = mi.get("prepend-rules") or []
-    stun_idx = [i for i, r in enumerate(rules) if "stun" in r.lower() and r.endswith(",REJECT")]
-    if not stun_idx or any(rules[i].split(",")[0] == "DOMAIN-KEYWORD" and "stun" in rules[i].lower() for i in range(len(rules))):
-        _fail("Clash Mi prepend-rules must REJECT public STUN domains explicitly (no broad DOMAIN-KEYWORD stun)")
-    if stun_idx[0] != 1 or rules[0] != "AND,((NETWORK,udp),(DST-PORT,443)),REJECT":
-        _fail("STUN REJECT rules must sit right after the QUIC REJECT rule, before every DIRECT rule")
-    if not any("stun[0-9]*\\.l\\.google\\.com" in r for r in rules):
-        _fail("Clash Mi prepend-rules missing stun.l.google.com REJECT")
+    if rules[0] != "AND,((NETWORK,udp),(DST-PORT,443)),REJECT":
+        _fail("Clash Mi prepend-rules[0] must be QUIC REJECT")
+    if any(r.split(",")[0] == "DOMAIN-KEYWORD" and "stun" in r.lower() for r in rules):
+        _fail("Clash Mi prepend-rules must not use broad DOMAIN-KEYWORD stun")
+    whitelist = ("DOMAIN,stun.qq.com,DIRECT", "DOMAIN,stun.miwifi.com,DIRECT", "DOMAIN,stun.syncthing.net,DIRECT")
+    block_rules = ("DOMAIN-REGEX,^(stun[0-9]*|turn[0-9]*)\\.,REJECT", "DOMAIN-SUFFIX,stunserver.org,REJECT")
+    for r in whitelist + block_rules:
+        if r not in rules:
+            _fail(f"Clash Mi prepend-rules missing {r}")
+    drive_idx = rules.index("PROCESS-NAME,cloud-drive-daemon,DIRECT")
+    max_wl = max(rules.index(r) for r in whitelist)
+    min_blk = min(rules.index(r) for r in block_rules)
+    max_blk = max(rules.index(r) for r in block_rules)
+    if not (0 < max_wl < min_blk <= max_blk < drive_idx):
+        _fail("STUN whitelist must precede STUN REJECT rules, and all must sit before Synology Drive DIRECT rules")
     if any("tailscale" in r.lower() and "stun" in r.lower() for r in rules):
         _fail("STUN REJECT rules must not touch Tailscale")
     for bad in ("RULE-SET,lc-adblock-domain,REJECT", "RULE-SET,lc-adblock-ip,REJECT,no-resolve"):
@@ -305,9 +313,15 @@ def test_overwrites() -> None:
     if counts[0] + counts[1] != counts[2]:
         _fail(f"Clash Mi YAML header counts must add up: {counts}")
     filt = mi.get("dns", {}).get("fake-ip-filter") or []
-    for r in ("+.anydesk.com", "+.net.anydesk.com", "+.anydesk.com.cn", "+.net.anydesk.com.cn", "c.ha.zdz.plus", "+.smp-device.apple.com", "+.unionpay.com", "+.argotunnel.com", "+.quickconnect.to"):
+    for r in ("+.anydesk.com", "+.net.anydesk.com", "+.anydesk.com.cn", "+.net.anydesk.com.cn", "c.ha.zdz.plus",
+              "+.smp-device.apple.com", "+.unionpay.com", "+.argotunnel.com", "+.quickconnect.to",
+              "stun.qq.com", "stun.miwifi.com", "stun.syncthing.net", "+.stun.playstation.net"):
         if r not in filt:
             _fail(f"Clash Mi fake-ip-filter missing {r}")
+    for bad_stun in ("stun.l.google.com", "stun.*.*", "stun.*.*.*", "+.stun.*.*", "+.stun.*.*.*",
+                     "+.stun.*.*.*.*", "+.stun.*.*.*.*.*", "global.stun.twilio.com"):
+        if bad_stun in filt:
+            _fail(f"Clash Mi fake-ip-filter must not bypass public STUN: {bad_stun}")
     sniff_skip = mi.get("sniffer", {}).get("skip-domain") or []
     for s in ("+.apple.com", "+.push.apple.com", "+.unionpay.com", "+.oray.com", "+.sunlogin.net"):
         if s not in sniff_skip:
