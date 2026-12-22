@@ -3,7 +3,7 @@
 # rules = 源文件 prepend-rules + 同一模板 clash/Custom_Clash.ini 经 subconverter 展开的完整订阅规则。
 # Clash Mi 的 YAML 覆写对列表整体替换，所以这里的 rules 会替换订阅 rules，等效于把 prepend-rules 放到最前。
 # 注意：find-process-mode 会被 Clash Mi「核心设置 → 进程匹配模式」再覆盖，每台机器需在 App 里设为 always。
-# 订阅：1954 条，前置：68 条，合计：2022 条
+# 订阅：1963 条，前置：68 条，合计：2031 条
 ipv6: false
 allow-lan: false
 bind-address: 127.0.0.1
@@ -571,6 +571,7 @@ rules:
 - DOMAIN-SUFFIX,arena-cn.com,🎯 全球直连
 - DOMAIN-SUFFIX,argotunnel.com,🎯 全球直连
 - DOMAIN-SUFFIX,argslink.com,🎯 全球直连
+- DOMAIN-SUFFIX,arkdream.top,🎯 全球直连
 - DOMAIN-SUFFIX,armvm.com,🎯 全球直连
 - DOMAIN-SUFFIX,aroychmdcl.cc,🎯 全球直连
 - DOMAIN-SUFFIX,asgardion.space,🎯 全球直连
@@ -588,6 +589,7 @@ rules:
 - DOMAIN-SUFFIX,babawar.com,🎯 全球直连
 - DOMAIN-SUFFIX,baicaf.com,🎯 全球直连
 - DOMAIN-SUFFIX,baidu94.com,🎯 全球直连
+- DOMAIN-SUFFIX,baidux.shop,🎯 全球直连
 - DOMAIN-SUFFIX,baiyishequ.com,🎯 全球直连
 - DOMAIN-SUFFIX,bajie.la,🎯 全球直连
 - DOMAIN-SUFFIX,bambulab.com,🎯 全球直连
@@ -819,6 +821,7 @@ rules:
 - DOMAIN-SUFFIX,fjdejing.com,🎯 全球直连
 - DOMAIN-SUFFIX,fjpit.com,🎯 全球直连
 - DOMAIN-SUFFIX,flingtrainer.com,🎯 全球直连
+- DOMAIN-SUFFIX,flova.tv,🎯 全球直连
 - DOMAIN-SUFFIX,fm-vip.com,🎯 全球直连
 - DOMAIN-SUFFIX,fnspeed.net,🎯 全球直连
 - DOMAIN-SUFFIX,fofuai.com,🎯 全球直连
@@ -1073,6 +1076,7 @@ rules:
 - DOMAIN-SUFFIX,itptg.com,🎯 全球直连
 - DOMAIN-SUFFIX,itui.cc,🎯 全球直连
 - DOMAIN-SUFFIX,iya365.com,🎯 全球直连
+- DOMAIN-SUFFIX,izatcloud.net,🎯 全球直连
 - DOMAIN-SUFFIX,jahwaec.com,🎯 全球直连
 - DOMAIN-SUFFIX,jbsy20riz9.com,🎯 全球直连
 - DOMAIN-SUFFIX,jduoduo.com,🎯 全球直连
@@ -1200,6 +1204,7 @@ rules:
 - DOMAIN-SUFFIX,lybua.top,🎯 全球直连
 - DOMAIN-SUFFIX,lyihub.com,🎯 全球直连
 - DOMAIN-SUFFIX,lyilife.com,🎯 全球直连
+- DOMAIN-SUFFIX,lyxx.store,🎯 全球直连
 - DOMAIN-SUFFIX,lzgame.top,🎯 全球直连
 - DOMAIN-SUFFIX,m-team.cc,🎯 全球直连
 - DOMAIN-SUFFIX,m-team.io,🎯 全球直连
@@ -1381,6 +1386,7 @@ rules:
 - DOMAIN-SUFFIX,qdgsny.com,🎯 全球直连
 - DOMAIN-SUFFIX,qianfan.app,🎯 全球直连
 - DOMAIN-SUFFIX,qiankunshopping.com,🎯 全球直连
+- DOMAIN-SUFFIX,qianliu.com,🎯 全球直连
 - DOMAIN-SUFFIX,qianuni.com,🎯 全球直连
 - DOMAIN-SUFFIX,qianxuecloud.com,🎯 全球直连
 - DOMAIN-SUFFIX,qianxueyunke.com,🎯 全球直连
@@ -1519,6 +1525,7 @@ rules:
 - DOMAIN-SUFFIX,sxjd.ink,🎯 全球直连
 - DOMAIN-SUFFIX,sxjiabeide.com,🎯 全球直连
 - DOMAIN-SUFFIX,sxjkj22.top,🎯 全球直连
+- DOMAIN-SUFFIX,sxjx.fun,🎯 全球直连
 - DOMAIN-SUFFIX,sxlljm.com,🎯 全球直连
 - DOMAIN-SUFFIX,sxstczx.com,🎯 全球直连
 - DOMAIN-SUFFIX,sy1.top,🎯 全球直连
@@ -1703,6 +1710,7 @@ rules:
 - DOMAIN-SUFFIX,xiaochuanyun.com,🎯 全球直连
 - DOMAIN-SUFFIX,xiaodingfang.com,🎯 全球直连
 - DOMAIN-SUFFIX,xiaokuai.com,🎯 全球直连
+- DOMAIN-SUFFIX,xiaokuaicdn.com,🎯 全球直连
 - DOMAIN-SUFFIX,xiaolikj.online,🎯 全球直连
 - DOMAIN-SUFFIX,xiaomaicn.com,🎯 全球直连
 - DOMAIN-SUFFIX,xiaoxia.vip,🎯 全球直连
@@ -1726,6 +1734,7 @@ rules:
 - DOMAIN-SUFFIX,xixih.cc,🎯 全球直连
 - DOMAIN-SUFFIX,xkdaili.com,🎯 全球直连
 - DOMAIN-SUFFIX,xkkapk.com,🎯 全球直连
+- DOMAIN-SUFFIX,xmcys.top,🎯 全球直连
 - DOMAIN-SUFFIX,xmearth.online,🎯 全球直连
 - DOMAIN-SUFFIX,xmsnh.com,🎯 全球直连
 - DOMAIN-SUFFIX,xn--4kq62z5rby2qupq9ub.top,🎯 全球直连
