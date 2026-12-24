@@ -3,7 +3,7 @@
 # rules = 源文件 prepend-rules + 同一模板 clash/Custom_Clash.ini 经 subconverter 展开的完整订阅规则。
 # Clash Mi 的 YAML 覆写对列表整体替换，所以这里的 rules 会替换订阅 rules，等效于把 prepend-rules 放到最前。
 # 注意：find-process-mode 会被 Clash Mi「核心设置 → 进程匹配模式」再覆盖，每台机器需在 App 里设为 always。
-# 订阅：1975 条，前置：68 条，合计：2043 条
+# 订阅：1980 条，前置：68 条，合计：2048 条
 ipv6: false
 allow-lan: false
 bind-address: 127.0.0.1
@@ -536,6 +536,7 @@ rules:
 - DOMAIN-SUFFIX,aidien.fun,🎯 全球直连
 - DOMAIN-SUFFIX,aidream.website,🎯 全球直连
 - DOMAIN-SUFFIX,aigodlike.com,🎯 全球直连
+- DOMAIN-SUFFIX,aimes-soft.com,🎯 全球直连
 - DOMAIN-SUFFIX,ainfinit.com,🎯 全球直连
 - DOMAIN-SUFFIX,aisnogames.com,🎯 全球直连
 - DOMAIN-SUFFIX,aistudio-app.com,🎯 全球直连
@@ -665,6 +666,7 @@ rules:
 - DOMAIN-SUFFIX,chatlabs.net,🎯 全球直连
 - DOMAIN-SUFFIX,chaxunjiao.com,🎯 全球直连
 - DOMAIN-SUFFIX,chaz.fun,🎯 全球直连
+- DOMAIN-SUFFIX,chem-99.com,🎯 全球直连
 - DOMAIN-SUFFIX,chengguo4.com,🎯 全球直连
 - DOMAIN-SUFFIX,chengguodj.com,🎯 全球直连
 - DOMAIN-SUFFIX,chenyuxia.com,🎯 全球直连
@@ -965,6 +967,7 @@ rules:
 - DOMAIN-SUFFIX,hclassplatform.com,🎯 全球直连
 - DOMAIN-SUFFIX,hdbz.net,🎯 全球直连
 - DOMAIN-SUFFIX,hdcm00.com,🎯 全球直连
+- DOMAIN-SUFFIX,hddtool.com,🎯 全球直连
 - DOMAIN-SUFFIX,heifeichixu.com,🎯 全球直连
 - DOMAIN-SUFFIX,heiliao.com,🎯 全球直连
 - DOMAIN-SUFFIX,hellotalk.com,🎯 全球直连
@@ -1219,6 +1222,7 @@ rules:
 - DOMAIN-SUFFIX,machtalk.net,🎯 全球直连
 - DOMAIN-SUFFIX,manbangcredit.com,🎯 全球直连
 - DOMAIN-SUFFIX,manfuz.co,🎯 全球直连
+- DOMAIN-SUFFIX,maoyumeng.club,🎯 全球直连
 - DOMAIN-SUFFIX,maticooads.com,🎯 全球直连
 - DOMAIN-SUFFIX,maxdo.tech,🎯 全球直连
 - DOMAIN-SUFFIX,mayihttp.com,🎯 全球直连
@@ -1261,6 +1265,7 @@ rules:
 - DOMAIN-SUFFIX,miraiemby.com,🎯 全球直连
 - DOMAIN-SUFFIX,misoso.cc,🎯 全球直连
 - DOMAIN-SUFFIX,mixly.org,🎯 全球直连
+- DOMAIN-SUFFIX,mmlinux.com,🎯 全球直连
 - DOMAIN-SUFFIX,mobai.sbs,🎯 全球直连
 - DOMAIN-SUFFIX,mobbananagame.com,🎯 全球直连
 - DOMAIN-SUFFIX,mochadj.com,🎯 全球直连
@@ -2235,9 +2240,9 @@ rules:
 - DOMAIN-SUFFIX,tdnsv6.com,🎯 全球直连
 - DOMAIN-SUFFIX,tdnsvod1.cn,🎯 全球直连
 - GEOSITE,category-communication,💬 即时通讯
-- GEOSITE,category-social-media-!cn,🌐 社交媒体
 - GEOSITE,openai,🤖 ChatGPT
 - GEOSITE,category-ai-!cn,🤖 AI服务
+- GEOSITE,category-social-media-!cn,🌐 社交媒体
 - GEOSITE,github,🚀 GitHub
 - GEOSITE,category-speedtest,🚀 测速工具
 - GEOSITE,steam,🎮 Steam
@@ -2268,6 +2273,7 @@ rules:
 - DOMAIN-SUFFIX,c-apple-pay.apple.com,🎯 全球直连
 - DOMAIN-SUFFIX,smoot.apple.com,🎯 全球直连
 - DOMAIN-KEYWORD,apple-pay,🎯 全球直连
+- GEOSITE,category-games,🎮 游戏平台
 - GEOSITE,microsoft@cn,Ⓜ️ 微软中国
 - DOMAIN-KEYWORD,filen,📁 文件传输
 - DOMAIN-SUFFIX,drive.google.com,📁 文件传输
@@ -2332,7 +2338,6 @@ rules:
 - GEOSITE,category-emby,🎥 Emby
 - GEOSITE,spotify,🎻 Spotify
 - GEOSITE,bahamut,📺 Bahamut
-- GEOSITE,category-games,🎮 游戏平台
 - GEOSITE,category-entertainment,🌎 国外媒体
 - GEOSITE,category-ecommerce,🛒 国外电商
 - GEOSITE,gfw,🚀 手动选择
