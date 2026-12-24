@@ -3,7 +3,7 @@
 # rules = 源文件 prepend-rules + 同一模板 clash/Custom_Clash.ini 经 subconverter 展开的完整订阅规则。
 # Clash Mi 的 YAML 覆写对列表整体替换，所以这里的 rules 会替换订阅 rules，等效于把 prepend-rules 放到最前。
 # 注意：find-process-mode 会被 Clash Mi「核心设置 → 进程匹配模式」再覆盖，每台机器需在 App 里设为 always。
-# 订阅：1967 条，前置：68 条，合计：2035 条
+# 订阅：1975 条，前置：68 条，合计：2043 条
 ipv6: false
 allow-lan: false
 bind-address: 127.0.0.1
@@ -712,6 +712,7 @@ rules:
 - DOMAIN-SUFFIX,cqhy.fun,🎯 全球直连
 - DOMAIN-SUFFIX,cqjypg.com,🎯 全球直连
 - DOMAIN-SUFFIX,cqnbmarathon.com,🎯 全球直连
+- DOMAIN-SUFFIX,cqshean.com,🎯 全球直连
 - DOMAIN-SUFFIX,crrcgo.cc,🎯 全球直连
 - DOMAIN-SUFFIX,crtyhr.com,🎯 全球直连
 - DOMAIN-SUFFIX,csasnet.net,🎯 全球直连
@@ -762,6 +763,7 @@ rules:
 - DOMAIN-SUFFIX,dockerpull.pw,🎯 全球直连
 - DOMAIN-SUFFIX,dothantech.com,🎯 全球直连
 - DOMAIN-SUFFIX,douqq.com,🎯 全球直连
+- DOMAIN-SUFFIX,drefine.com,🎯 全球直连
 - DOMAIN-SUFFIX,dropiy.com,🎯 全球直连
 - DOMAIN-SUFFIX,drvceo.com,🎯 全球直连
 - DOMAIN-SUFFIX,dskj-ops.com,🎯 全球直连
@@ -811,6 +813,7 @@ rules:
 - DOMAIN-SUFFIX,feiyujiaju.com,🎯 全球直连
 - DOMAIN-SUFFIX,feizhiyi.com,🎯 全球直连
 - DOMAIN-SUFFIX,fengda.me,🎯 全球直连
+- DOMAIN-SUFFIX,fengmian001.com,🎯 全球直连
 - DOMAIN-SUFFIX,fengsutb.com,🎯 全球直连
 - DOMAIN-SUFFIX,fenno.ai,🎯 全球直连
 - DOMAIN-SUFFIX,fexsqz.com,🎯 全球直连
@@ -936,6 +939,7 @@ rules:
 - DOMAIN-SUFFIX,gxnnxsqy.top,🎯 全球直连
 - DOMAIN-SUFFIX,gxqmeiwujun.com,🎯 全球直连
 - DOMAIN-SUFFIX,gxrke1715.com,🎯 全球直连
+- DOMAIN-SUFFIX,gyycgkb.com,🎯 全球直连
 - DOMAIN-SUFFIX,gzjkoa.com,🎯 全球直连
 - DOMAIN-SUFFIX,gzybao.com,🎯 全球直连
 - DOMAIN-SUFFIX,h5bqb.top,🎯 全球直连
@@ -1228,6 +1232,7 @@ rules:
 - DOMAIN-SUFFIX,mcxyzt.cc,🎯 全球直连
 - DOMAIN-SUFFIX,medtechshare.com,🎯 全球直连
 - DOMAIN-SUFFIX,meetkb.com,🎯 全球直连
+- DOMAIN-SUFFIX,meiawards.com,🎯 全球直连
 - DOMAIN-SUFFIX,meijian.com,🎯 全球直连
 - DOMAIN-SUFFIX,meimuyingxiao.com,🎯 全球直连
 - DOMAIN-SUFFIX,meishiffx.online,🎯 全球直连
@@ -1261,6 +1266,7 @@ rules:
 - DOMAIN-SUFFIX,mochadj.com,🎯 全球直连
 - DOMAIN-SUFFIX,moctory.com,🎯 全球直连
 - DOMAIN-SUFFIX,modaiyun.com,🎯 全球直连
+- DOMAIN-SUFFIX,modaobj.com,🎯 全球直连
 - DOMAIN-SUFFIX,modelscope.net,🎯 全球直连
 - DOMAIN-SUFFIX,mojuedu.com,🎯 全球直连
 - DOMAIN-SUFFIX,monkeyray.net,🎯 全球直连
@@ -1410,6 +1416,7 @@ rules:
 - DOMAIN-SUFFIX,qswpt.com,🎯 全球直连
 - DOMAIN-SUFFIX,quanxinfu.com,🎯 全球直连
 - DOMAIN-SUFFIX,quanzhua.com,🎯 全球直连
+- DOMAIN-SUFFIX,qushuiyin.ink,🎯 全球直连
 - DOMAIN-SUFFIX,quwan.co,🎯 全球直连
 - DOMAIN-SUFFIX,quxuanshu.com,🎯 全球直连
 - DOMAIN-SUFFIX,qweapi.com,🎯 全球直连
@@ -1440,6 +1447,7 @@ rules:
 - DOMAIN-SUFFIX,safecaptcha.com,🎯 全球直连
 - DOMAIN-SUFFIX,sanligu.top,🎯 全球直连
 - DOMAIN-SUFFIX,santiyu.com,🎯 全球直连
+- DOMAIN-SUFFIX,sanyjp.com,🎯 全球直连
 - DOMAIN-SUFFIX,sapphiretech.com,🎯 全球直连
 - DOMAIN-SUFFIX,sbtia.com,🎯 全球直连
 - DOMAIN-SUFFIX,scbaijia.com,🎯 全球直连
