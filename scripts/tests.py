@@ -77,9 +77,7 @@ def test_clash_ini() -> None:
         "ruleset=🎯 全球直连,[]DOMAIN,c.ha.zdz.plus",
         "ruleset=🎯 全球直连,[]DOMAIN,homebistro.bigrich.cc",
         "ruleset=🎯 全球直连,[]DOMAIN,bsc-rpc.publicnode.com",
-        "ruleset=🎯 全球直连,[]DOMAIN,api.dexscreener.com",
         "ruleset=🎯 全球直连,[]DOMAIN,api.gopluslabs.io",
-        "ruleset=🎯 全球直连,[]DOMAIN,api.mainnet-beta.solana.com",
         "ruleset=📈 Crypto,[]DOMAIN-SUFFIX,awswaf.com",
         "ruleset=🚀 手动选择,[]DOMAIN-SUFFIX,bigrich.cc",
         "ruleset=🐟 漏网之鱼,[]FINAL",
@@ -98,8 +96,11 @@ def test_clash_ini() -> None:
     # 顺序：个人前置规则在上游直连表之前；App Store 在苹果中国之前
     def pos(s: str) -> int:  # 只看 ruleset 行，注释里出现同名字符串不算
         return next(i for i, ln in enumerate(lines) if ln.startswith("ruleset=") and s in ln)
-    if not pos("DOMAIN,bsc-rpc.publicnode.com") < pos("DOMAIN,api.dexscreener.com") < pos("DOMAIN,api.gopluslabs.io") < pos("DOMAIN,api.mainnet-beta.solana.com") < pos("category-cryptocurrency"):
-        _fail("crypto RPC DIRECT must precede category-cryptocurrency")
+    if not pos("DOMAIN,bsc-rpc.publicnode.com") < pos("DOMAIN,api.gopluslabs.io") < pos("category-cryptocurrency"):
+        _fail("BSC RPC / GoPlus DIRECT must precede category-cryptocurrency")
+    for gone in ("api.dexscreener.com", "api.mainnet-beta.solana.com"):
+        if gone in text:
+            _fail(f"Custom_Clash.ini must not contain removed domain {gone}")
     if not pos("DOMAIN-SUFFIX,jsdelivr.net") < pos("Custom_Direct_Domain"):
         _fail("jsdelivr proxy must precede Custom_Direct_Domain")
     if not pos("45.62.118.67/32") < pos("Custom_Port_Direct"):
@@ -193,14 +194,15 @@ def test_shadowrocket_conf() -> None:
               "DOMAIN-SUFFIX,drleao.cn,🚀 手动选择", "DOMAIN-SUFFIX,hzjvlo.cn,🚀 手动选择",
               "DOMAIN,c.ha.zdz.plus,🎯 全球直连", "DOMAIN-SUFFIX,awswaf.com,📈 Crypto",
               "DOMAIN,bsc-rpc.publicnode.com,🎯 全球直连",
-              "DOMAIN,api.dexscreener.com,🎯 全球直连",
-              "DOMAIN,api.gopluslabs.io,🎯 全球直连",
-              "DOMAIN,api.mainnet-beta.solana.com,🎯 全球直连"):
+              "DOMAIN,api.gopluslabs.io,🎯 全球直连"):
         if m not in text:
             _fail(f"shadowrocket conf missing: {m}")
     for name in ("🇭🇰 香港节点", "🇺🇸 美国节点"):
         if f"{name} = select," not in text or f"{name} = url-test" in text:
             _fail(f"shadowrocket {name} group must be select")
+    for gone in ("api.dexscreener.com", "api.mainnet-beta.solana.com"):
+        if gone in text:
+            _fail(f"shadowrocket conf must not contain removed domain {gone}")
     for bad in ("PROCESS-NAME,AppStore,🎯 全球直连", "DOMAIN-SUFFIX,apple.com,🍎 苹果中国",
                 "Apple/Apple.list,🍎 苹果中国", "DOMAIN-SUFFIX,jsdelivr.net,🎯 全球直连"):
         if bad in text:
@@ -268,12 +270,13 @@ def test_overwrites() -> None:
         _fail("Clash Mi prepend-rules[0] must be QUIC REJECT")
     crypto_rpc = (
         "DOMAIN,bsc-rpc.publicnode.com,DIRECT",
-        "DOMAIN,api.dexscreener.com,DIRECT",
         "DOMAIN,api.gopluslabs.io,DIRECT",
-        "DOMAIN,api.mainnet-beta.solana.com,DIRECT",
     )
-    if rules[1:5] != list(crypto_rpc):
-        _fail("crypto RPC DIRECT must sit immediately after QUIC REJECT")
+    if rules[1:3] != list(crypto_rpc):
+        _fail("BSC RPC / GoPlus DIRECT must sit immediately after QUIC REJECT")
+    for gone in ("api.dexscreener.com", "api.mainnet-beta.solana.com"):
+        if any(gone in r for r in rules):
+            _fail(f"Clash Mi prepend-rules must not contain removed domain {gone}")
     if any(r.split(",")[0] == "DOMAIN-KEYWORD" and "stun" in r.lower() for r in rules):
         _fail("Clash Mi prepend-rules must not use broad DOMAIN-KEYWORD stun")
     whitelist = ("DOMAIN,stun.qq.com,DIRECT", "DOMAIN,stun.miwifi.com,DIRECT", "DOMAIN,stun.syncthing.net,DIRECT")
@@ -299,9 +302,7 @@ def test_overwrites() -> None:
               "DOMAIN,homebistro.bigrich.cc,DIRECT", "DOMAIN-SUFFIX,argotunnel.com,DIRECT",
               "DOMAIN,c.ha.zdz.plus,DIRECT",
               "DOMAIN,bsc-rpc.publicnode.com,DIRECT",
-              "DOMAIN,api.dexscreener.com,DIRECT",
               "DOMAIN,api.gopluslabs.io,DIRECT",
-              "DOMAIN,api.mainnet-beta.solana.com,DIRECT",
               "DOMAIN-SUFFIX,drleao.cn,🚀 手动选择", "DOMAIN-SUFFIX,hzjvlo.cn,🚀 手动选择",
               "DOMAIN-SUFFIX,awswaf.com,📈 Crypto"):
         if r not in rules:
@@ -316,6 +317,9 @@ def test_overwrites() -> None:
     out_rules = out.get("rules") or []
     if out_rules[:len(rules)] != rules:
         _fail("overwrite/Clash_Mi_Merge.yaml rules must start with prepend-rules")
+    for gone in ("api.dexscreener.com", "api.mainnet-beta.solana.com"):
+        if any(gone in r for r in out_rules):
+            _fail(f"overwrite/Clash_Mi_Merge.yaml must not contain removed domain {gone}")
     if len(out_rules) != len(set(out_rules)) or len(out_rules) < 500 or not out_rules[-1].startswith("MATCH,"):
         _fail("overwrite/Clash_Mi_Merge.yaml rules: duplicates / too few / last not MATCH")
     if build_clashmi_yaml.render(build_clashmi_yaml.current_sub_rules()) != (ROOT / "overwrite" / "Clash_Mi_Merge.yaml").read_text(encoding="utf-8"):
