@@ -194,3 +194,14 @@
 - 是否已推送远端：本条随功能分支 push 提交；未合并 `main`，线上订阅与 Clash Mi 远程覆写在合入前不变。
 - 跨仓库联动影响：无。三台路由器未改。
 - 可迁移经验：`[Cue: 要把少量域名插到 Clash 规则最前，且测试锁定 prepend-rules[0] 为 QUIC REJECT] -> [Lesson: 插在 QUIC 拦截紧后面，并同步 clash-overlay、Custom_Clash.ini、Shadowrocket 与 Clash Mi 生成覆写；用 build_clashmi_yaml.py 刷新，不要只手改产物]`
+
+## 2026-12-25（链上直连只留 BSC RPC 与 GoPlus）
+
+- 任务目标：四条链上直连里删掉 DexScreener 与 Solana RPC，只保留 `bsc-rpc.publicnode.com` 与 `api.gopluslabs.io`。
+- 分支名：`fix/crypto-rpc-keep-two`
+- 修改文件：`custom/Clash_Mi_Merge.src.yaml`、`custom/clash-overlay.yaml`、`scripts/tests.py`、`README.md`、`log.md`，以及生成物 `clash/Custom_Clash.ini`、`shadowrocket/Custom_Shadowrocket_whitelist_ad.conf`、`overwrite/Clash_Mi_Merge.yaml`、`overwrite/Clash_Mi_Merge.js`。
+- 改动内容与原因：LC 要求只保留这两条 `DOMAIN` → `DIRECT`，顺序仍紧跟 QUIC 拦截。同步去掉订阅展开结果里对应的 `🎯 全球直连` 副本。未改 `fake-ip-filter`，未改三台路由器。
+- 验证命令及结果：`uv run --python 3.12 --with pyyaml python scripts/build_clashmi_yaml.py` 与 `build_clashmi_js.py` 成功；`python scripts/tests.py` 9 项 all passed；`git diff --check` 通过。生成物中除测试反例与 README 说明外，不再出现 `api.dexscreener.com`、`api.mainnet-beta.solana.com`。
+- 是否已推送远端：本条随功能分支 push 提交，并合入 `main`。
+- 跨仓库联动影响：无。三台路由器未改。
+- 可迁移经验：无

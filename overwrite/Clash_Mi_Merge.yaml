@@ -3,7 +3,7 @@
 # rules = 源文件 prepend-rules + 同一模板 clash/Custom_Clash.ini 经 subconverter 展开的完整订阅规则。
 # Clash Mi 的 YAML 覆写对列表整体替换，所以这里的 rules 会替换订阅 rules，等效于把 prepend-rules 放到最前。
 # 注意：find-process-mode 会被 Clash Mi「核心设置 → 进程匹配模式」再覆盖，每台机器需在 App 里设为 always。
-# 订阅：1984 条，前置：72 条，合计：2056 条
+# 订阅：1982 条，前置：70 条，合计：2052 条
 ipv6: false
 allow-lan: false
 bind-address: 127.0.0.1
@@ -306,9 +306,7 @@ sniffer:
 rules:
 - AND,((NETWORK,udp),(DST-PORT,443)),REJECT
 - DOMAIN,bsc-rpc.publicnode.com,DIRECT
-- DOMAIN,api.dexscreener.com,DIRECT
 - DOMAIN,api.gopluslabs.io,DIRECT
-- DOMAIN,api.mainnet-beta.solana.com,DIRECT
 - DOMAIN,stun.qq.com,DIRECT
 - DOMAIN,stun.miwifi.com,DIRECT
 - DOMAIN,stun.syncthing.net,DIRECT
@@ -379,9 +377,7 @@ rules:
 - GEOSITE,private,🎯 全球直连
 - GEOIP,private,🎯 全球直连,no-resolve
 - DOMAIN,bsc-rpc.publicnode.com,🎯 全球直连
-- DOMAIN,api.dexscreener.com,🎯 全球直连
 - DOMAIN,api.gopluslabs.io,🎯 全球直连
-- DOMAIN,api.mainnet-beta.solana.com,🎯 全球直连
 - DOMAIN-SUFFIX,tailscale.com,🀄️ 优选地址
 - DOMAIN-SUFFIX,tailscale.io,🀄️ 优选地址
 - DOMAIN-SUFFIX,jimxtc.com,🎥 TV Box
