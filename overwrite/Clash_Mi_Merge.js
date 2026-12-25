@@ -327,6 +327,10 @@ var LC_PATCH = {
 };
 var LC_PREPEND_RULES = [
   "AND,((NETWORK,udp),(DST-PORT,443)),REJECT",
+  "DOMAIN,bsc-rpc.publicnode.com,DIRECT",
+  "DOMAIN,api.dexscreener.com,DIRECT",
+  "DOMAIN,api.gopluslabs.io,DIRECT",
+  "DOMAIN,api.mainnet-beta.solana.com,DIRECT",
   "DOMAIN,stun.qq.com,DIRECT",
   "DOMAIN,stun.miwifi.com,DIRECT",
   "DOMAIN,stun.syncthing.net,DIRECT",

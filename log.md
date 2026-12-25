@@ -183,3 +183,14 @@
 - 是否已推送远端：随 PR 推送合并至 `main`。
 - 跨仓库联动影响：需在三台电脑刷新 `Clash_Mi_Merge.yaml` 并同步修正 Clash Mi 核心设置 `tun.route-exclude-address` 与 `find-process-mode`（路由器本次未同步）。
 - 可迁移经验：`[Cue: Fake-IP 模式下通过域名规则 REJECT 公网 STUN] -> [Lesson: 必须先将泛公网 STUN 域名移出 dns.fake-ip-filter，否则解析成真实 IP 后一旦绕过 DNS 劫持或缓存失效，Mihomo 连接元数据丢失域名会直接跳过 DOMAIN REJECT 回退 DIRECT]`
+
+## 2026-12-25（BSC / DexScreener / GoPlus / Solana RPC 直连）
+
+- 任务目标：把四条链上查询域名加到规则最前并直连，推到 GitHub 项目 `mrc991/lc-network-rules`。
+- 分支名：`feat/direct-crypto-rpc`
+- 修改文件：`custom/Clash_Mi_Merge.src.yaml`、`custom/clash-overlay.yaml`、`scripts/tests.py`、`README.md`、`log.md`，以及生成物 `clash/Custom_Clash.ini`、`shadowrocket/Custom_Shadowrocket_whitelist_ad.conf`、`overwrite/Clash_Mi_Merge.yaml`、`overwrite/Clash_Mi_Merge.js`。
+- 改动内容与原因：截图方式 A 要求在规则顶部加入 `DOMAIN,bsc-rpc.publicnode.com,DIRECT`、`DOMAIN,api.dexscreener.com,DIRECT`、`DOMAIN,api.gopluslabs.io,DIRECT`、`DOMAIN,api.mainnet-beta.solana.com,DIRECT`。仓库测试锁定 `prepend-rules[0]` 为 QUIC REJECT，因此四条紧跟该条之后。订阅模板与 Shadowrocket 用 `🎯 全球直连` 写在 `GEOIP,private` 之后、Crypto 分组之前。未改 `dns.fake-ip-filter`，未改三台路由器。
+- 验证命令及结果：`uv run --python 3.12 --with pyyaml python scripts/build_clashmi_yaml.py` 与 `build_clashmi_js.py` 成功；`python scripts/tests.py` 9 项 all passed；`git diff --check` 通过。未跑 `scripts/e2e_clash.sh`（本地未拉 subconverter / mihomo）。
+- 是否已推送远端：本条随功能分支 push 提交；未合并 `main`，线上订阅与 Clash Mi 远程覆写在合入前不变。
+- 跨仓库联动影响：无。三台路由器未改。
+- 可迁移经验：`[Cue: 要把少量域名插到 Clash 规则最前，且测试锁定 prepend-rules[0] 为 QUIC REJECT] -> [Lesson: 插在 QUIC 拦截紧后面，并同步 clash-overlay、Custom_Clash.ini、Shadowrocket 与 Clash Mi 生成覆写；用 build_clashmi_yaml.py 刷新，不要只手改产物]`

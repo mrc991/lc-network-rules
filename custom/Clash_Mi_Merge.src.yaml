@@ -10,6 +10,11 @@
 # find-process-mode 会被 Clash Mi「核心设置 → 进程匹配模式」再覆盖，每台机器需在 App 里设为 always。
 prepend-rules:
   - "AND,((NETWORK,udp),(DST-PORT,443)),REJECT"
+  # BSC / DexScreener / GoPlus / Solana RPC：直连（紧跟 QUIC 拦截，避免被 Crypto 分组或代理吃掉）
+  - "DOMAIN,bsc-rpc.publicnode.com,DIRECT"
+  - "DOMAIN,api.dexscreener.com,DIRECT"
+  - "DOMAIN,api.gopluslabs.io,DIRECT"
+  - "DOMAIN,api.mainnet-beta.solana.com,DIRECT"
   # 国内与自用 STUN 白名单：保持真实 IP 直连（置于公网 STUN 拦截之前）
   - "DOMAIN,stun.qq.com,DIRECT"
   - "DOMAIN,stun.miwifi.com,DIRECT"
