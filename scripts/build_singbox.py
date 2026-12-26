@@ -26,7 +26,7 @@ OUT_TEMPLATE = OUT_DIR / "ios_singbox_template.json"
 OUT_FILTERS = OUT_DIR / "group_filters.json"
 
 NODE_PLACEHOLDER = "__NODE_PLACEHOLDER__"
-SRS_BASE = "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo"
+SRS_BASE = "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo"
 
 REGION_GROUPS = [
     "🇭🇰 香港节点",
