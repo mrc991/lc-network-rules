@@ -324,7 +324,7 @@ def _build_rule_sets() -> list[dict[str, Any]]:
                 "type": "remote",
                 "format": "binary",
                 "url": f"{SRS_BASE}/geosite/{name}.srs",
-                "download_detour": "🚀 手动选择",
+                "http_client": "proxy-http",
                 "update_interval": "1d",
             }
         )
@@ -335,7 +335,7 @@ def _build_rule_sets() -> list[dict[str, Any]]:
                 "type": "remote",
                 "format": "binary",
                 "url": f"{SRS_BASE}/geoip/{name}.srs",
-                "download_detour": "🚀 手动选择",
+                "http_client": "proxy-http",
                 "update_interval": "1d",
             }
         )
@@ -385,6 +385,12 @@ def render_template() -> dict[str, Any]:
             "final": "dns_remote",
             "reverse_mapping": True,
         },
+        "http_clients": [
+            {
+                "tag": "proxy-http",
+                "detour": "🚀 手动选择",
+            }
+        ],
         "endpoints": [
             {
                 "type": "tailscale",
@@ -621,7 +627,7 @@ def render_template() -> dict[str, Any]:
             "cache_file": {
                 "enabled": True,
                 "store_fakeip": True,
-                "store_rdrc": True,
+                "store_dns": True,
             }
         },
     }

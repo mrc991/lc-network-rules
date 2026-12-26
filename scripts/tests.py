@@ -415,10 +415,22 @@ def test_singbox_template() -> None:
     idx_apcn = next(i for i, r in enumerate(rrules) if r.get("outbound") == "🍎 苹果中国")
     if idx_store >= idx_apcn:
         _fail("singbox US App Store must precede Apple CN")
-    # 6. 分组过滤表覆盖所有地区正则组
+    # 6. 分组过滤表覆盖所有地区正则组 & 1.14 零弃用校验
     for g in flt["regex_groups"]:
         if g not in out_tags:
             _fail(f"singbox group_filters references missing group: {g}")
+    http_client_tags = {c["tag"] for c in cfg.get("http_clients") or []}
+    for c in cfg.get("http_clients") or []:
+        if c.get("detour") and c["detour"] not in targets:
+            _fail(f"singbox http_client dangling detour: {c}")
+    for rs in cfg["route"]["rule_set"]:
+        if "download_detour" in rs:
+            _fail(f"singbox rule_set must not use deprecated download_detour: {rs['tag']}")
+        if rs.get("http_client") not in http_client_tags:
+            _fail(f"singbox rule_set missing/dangling http_client: {rs['tag']}")
+    cache_file = (cfg.get("experimental") or {}).get("cache_file") or {}
+    if "store_rdrc" in cache_file or cache_file.get("store_dns") is not True:
+        _fail("singbox cache_file must use store_dns (not deprecated store_rdrc)")
 
 
 def main() -> None:
