@@ -75,7 +75,7 @@ GEOSITE_MAP = {
         f"RULE-SET,{BM}/Threads/Threads.list,🌐 社交媒体",
         f"RULE-SET,{BM}/LinkedIn/LinkedIn.list,🌐 社交媒体",
     ],
-    "openai": [f"RULE-SET,{BM}/OpenAI/OpenAI.list,🤖 ChatGPT"],
+    "openai": [f"RULE-SET,{BM}/OpenAI/OpenAI.list,🤖 AI服务"],
     "category-ai-!cn": [
         f"RULE-SET,{BM}/Claude/Claude.list,🤖 AI服务",
         f"RULE-SET,{BM}/Anthropic/Anthropic.list,🤖 AI服务",
@@ -86,9 +86,9 @@ GEOSITE_MAP = {
         "DOMAIN-SUFFIX,x.ai,🤖 AI服务",
         "DOMAIN-SUFFIX,grok.com,🤖 AI服务",
     ],
-    "github": [f"RULE-SET,{BM}/GitHub/GitHub.list,🚀 GitHub"],
+    "github": [f"RULE-SET,{BM}/GitHub/GitHub.list,💻 开发与下载"],
     "category-speedtest": [f"RULE-SET,{BM}/Speedtest/Speedtest.list,🚀 测速工具"],
-    "steam": [f"RULE-SET,{BM}/Steam/Steam.list,🎮 Steam"],
+    "steam": [f"RULE-SET,{BM}/Steam/Steam.list,🎮 游戏平台"],
     "youtube": [f"RULE-SET,{BM}/YouTube/YouTube.list,📹 YouTube"],
     "apple-tvplus": [f"RULE-SET,{BM}/AppleTV/AppleTV.list,🎥 AppleTV+"],
     "apple-cn": [
@@ -105,7 +105,7 @@ GEOSITE_MAP = {
         f"RULE-SET,{BM}/Crypto/Crypto.list,📈 Crypto",
         f"RULE-SET,{BM}/Binance/Binance.list,📈 Crypto",
     ],
-    "googlefcm": [f"RULE-SET,{BM}/GoogleFCM/GoogleFCM.list,📢 谷歌FCM"],
+    "googlefcm": [f"RULE-SET,{BM}/GoogleFCM/GoogleFCM.list,🇬 谷歌服务"],
     "google": [f"RULE-SET,{BM}/Google/Google.list,🇬 谷歌服务"],
     "tiktok": [f"RULE-SET,{BM}/TikTok/TikTok.list,🎶 TikTok"],
     "netflix": [f"RULE-SET,{BM}/Netflix/Netflix.list,🎥 Netflix"],
@@ -349,8 +349,8 @@ def parse_ini_groups(ini_text: str) -> list[str]:
                         members.append(p[2:].strip())
                     elif p in ("DIRECT", "REJECT"):
                         members.append(p)
-                # Ensure GitHub defaults to 手动选择 first for reliability
-                if name == "🚀 GitHub" and "🚀 手动选择" in members:
+                # Ensure 开发与下载 defaults to 手动选择 first for reliability
+                if name == "💻 开发与下载" and "🚀 手动选择" in members:
                     members = ["🚀 手动选择"] + [m for m in members if m != "🚀 手动选择"]
                 groups.append(f"{name} = select," + ",".join(members))
 

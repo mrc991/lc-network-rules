@@ -79,6 +79,16 @@ def test_clash_ini() -> None:
         "ruleset=🎯 全球直连,[]DOMAIN,bsc-rpc.publicnode.com",
         "ruleset=🎯 全球直连,[]DOMAIN,api.gopluslabs.io",
         "ruleset=📈 Crypto,[]DOMAIN-SUFFIX,awswaf.com",
+        "ruleset=💻 开发与下载,[]GEOSITE,github",
+        "ruleset=💻 开发与下载,[]DOMAIN-SUFFIX,usemagpie.ai",
+        "ruleset=💻 开发与下载,[]DOMAIN-SUFFIX,synologydownload.com",
+        "ruleset=💻 开发与下载,[]DOMAIN-SUFFIX,pypi.org",
+        "ruleset=🀄️ 优选地址,[]DOMAIN-SUFFIX,bitwarden.com",
+        "ruleset=🤖 AI服务,[]GEOSITE,openai",
+        "ruleset=🇬 谷歌服务,[]GEOSITE,googlefcm",
+        "ruleset=🎮 游戏平台,[]GEOSITE,steam",
+        "ruleset=🍎 苹果中国,[]DOMAIN-SUFFIX,ls.apple.com",
+        "ruleset=🍎 苹果中国,[]DOMAIN-SUFFIX,gdmf.apple.com",
         "ruleset=🚀 手动选择,[]DOMAIN-SUFFIX,bigrich.cc",
         "ruleset=🐟 漏网之鱼,[]FINAL",
         "enable_rule_generator=true",
@@ -111,6 +121,10 @@ def test_clash_ini() -> None:
         _fail("order must be AppleTV+ < App Store < 苹果中国")
     if "🍎 苹果服务" in text or "Ⓜ️ 微软服务" in text:
         _fail("upstream 苹果服务/微软服务 must be replaced")
+    for retired in ("🤖 ChatGPT", "🚀 GitHub", "🎮 Steam", "📢 谷歌FCM",
+                    "🎥 DisneyPlus", "🎥 HBO", "🎥 PrimeVideo", "🎥 Emby", "🎻 Spotify", "📺 Bahamut"):
+        if retired in text:
+            _fail(f"Custom_Clash.ini still contains retired/merged group: {retired}")
     # 分组引用校验再跑一遍（与构建期相同逻辑）
     build_clash.validate(text, [])
 
@@ -431,6 +445,12 @@ def test_singbox_template() -> None:
     cache_file = (cfg.get("experimental") or {}).get("cache_file") or {}
     if "store_rdrc" in cache_file or cache_file.get("store_dns") is not True:
         _fail("singbox cache_file must use store_dns (not deprecated store_rdrc)")
+    for retired in ("🤖 ChatGPT", "🚀 GitHub", "🎮 Steam", "📢 谷歌FCM",
+                    "🎥 DisneyPlus", "🎥 HBO", "🎥 PrimeVideo", "🎥 Emby", "🎻 Spotify", "📺 Bahamut"):
+        if retired in out_tags:
+            _fail(f"singbox template still contains retired/merged group: {retired}")
+    if "💻 开发与下载" not in out_tags:
+        _fail("singbox template missing 💻 开发与下载")
 
 
 def main() -> None:

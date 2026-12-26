@@ -255,7 +255,12 @@
           "chinapay.cn",
           "airepay.net",
           "chinapayhongkong.com",
-          "argotunnel.com"
+          "argotunnel.com",
+          "ls.apple.com",
+          "ls-apple.com.akadns.net",
+          "gdmf.apple.com",
+          "pba.apple.com",
+          "iphonesubmissions.apple.com"
         ],
         "server": "dns_direct"
       },
@@ -422,7 +427,7 @@
     },
     {
       "type": "selector",
-      "tag": "🚀 GitHub",
+      "tag": "💻 开发与下载",
       "outbounds": [
         "📁 文件传输",
         "🚀 手动选择",
@@ -438,25 +443,6 @@
         "🎯 全球直连"
       ],
       "default": "📁 文件传输"
-    },
-    {
-      "type": "selector",
-      "tag": "🤖 ChatGPT",
-      "outbounds": [
-        "🀄️ 优选地址",
-        "📁 文件传输",
-        "🚀 手动选择",
-        "🇺🇸 美国节点",
-        "🇭🇰 香港节点",
-        "🇯🇵 日本节点",
-        "🇸🇬 新加坡节点",
-        "🇼🇸 台湾节点",
-        "🇰🇷 韩国节点",
-        "🌐 其他地区",
-        "♻️ 自动选择",
-        "🎯 全球直连"
-      ],
-      "default": "🀄️ 优选地址"
     },
     {
       "type": "selector",
@@ -574,63 +560,6 @@
     },
     {
       "type": "selector",
-      "tag": "🎥 DisneyPlus",
-      "outbounds": [
-        "🇭🇰 香港节点",
-        "🚀 手动选择",
-        "🀄️ 优选地址",
-        "📁 文件传输",
-        "🇺🇸 美国节点",
-        "🇯🇵 日本节点",
-        "🇸🇬 新加坡节点",
-        "🇼🇸 台湾节点",
-        "🇰🇷 韩国节点",
-        "🌐 其他地区",
-        "♻️ 自动选择",
-        "🎯 全球直连"
-      ],
-      "default": "🇭🇰 香港节点"
-    },
-    {
-      "type": "selector",
-      "tag": "🎥 HBO",
-      "outbounds": [
-        "🇭🇰 香港节点",
-        "🚀 手动选择",
-        "🀄️ 优选地址",
-        "📁 文件传输",
-        "🇺🇸 美国节点",
-        "🇯🇵 日本节点",
-        "🇸🇬 新加坡节点",
-        "🇼🇸 台湾节点",
-        "🇰🇷 韩国节点",
-        "🌐 其他地区",
-        "♻️ 自动选择",
-        "🎯 全球直连"
-      ],
-      "default": "🇭🇰 香港节点"
-    },
-    {
-      "type": "selector",
-      "tag": "🎥 PrimeVideo",
-      "outbounds": [
-        "🇭🇰 香港节点",
-        "🚀 手动选择",
-        "🀄️ 优选地址",
-        "📁 文件传输",
-        "🇺🇸 美国节点",
-        "🇯🇵 日本节点",
-        "🇸🇬 新加坡节点",
-        "🇼🇸 台湾节点",
-        "🇰🇷 韩国节点",
-        "🌐 其他地区",
-        "♻️ 自动选择",
-        "🎯 全球直连"
-      ],
-      "default": "🇭🇰 香港节点"
-    },
-    {
-      "type": "selector",
       "tag": "🎥 AppleTV+",
       "outbounds": [
         "🇭🇰 香港节点",
@@ -669,54 +598,6 @@
     },
     {
       "type": "selector",
-      "tag": "🎥 Emby",
-      "outbounds": [
-        "🇭🇰 香港节点",
-        "🚀 手动选择",
-        "🀄️ 优选地址",
-        "📁 文件传输",
-        "🇺🇸 美国节点",
-        "🇯🇵 日本节点",
-        "🇸🇬 新加坡节点",
-        "🇼🇸 台湾节点",
-        "🇰🇷 韩国节点",
-        "🌐 其他地区",
-        "♻️ 自动选择",
-        "🎯 全球直连"
-      ],
-      "default": "🇭🇰 香港节点"
-    },
-    {
-      "type": "selector",
-      "tag": "🎻 Spotify",
-      "outbounds": [
-        "🇭🇰 香港节点",
-        "🚀 手动选择",
-        "🀄️ 优选地址",
-        "📁 文件传输",
-        "🇺🇸 美国节点",
-        "🇯🇵 日本节点",
-        "🇸🇬 新加坡节点",
-        "🇼🇸 台湾节点",
-        "🇰🇷 韩国节点",
-        "🌐 其他地区",
-        "♻️ 自动选择",
-        "🎯 全球直连"
-      ],
-      "default": "🇭🇰 香港节点"
-    },
-    {
-      "type": "selector",
-      "tag": "📺 Bahamut",
-      "outbounds": [
-        "🇼🇸 台湾节点",
-        "🚀 手动选择",
-        "🎯 全球直连"
-      ],
-      "default": "🇼🇸 台湾节点"
-    },
-    {
-      "type": "selector",
       "tag": "🌎 国外媒体",
       "outbounds": [
         "🇺🇸 美国节点",
@@ -752,25 +633,6 @@
         "🎯 全球直连"
       ],
       "default": "🇺🇸 美国节点"
-    },
-    {
-      "type": "selector",
-      "tag": "📢 谷歌FCM",
-      "outbounds": [
-        "🀄️ 优选地址",
-        "📁 文件传输",
-        "🚀 手动选择",
-        "🇺🇸 美国节点",
-        "🇭🇰 香港节点",
-        "🇯🇵 日本节点",
-        "🇸🇬 新加坡节点",
-        "🇼🇸 台湾节点",
-        "🇰🇷 韩国节点",
-        "🌐 其他地区",
-        "♻️ 自动选择",
-        "🎯 全球直连"
-      ],
-      "default": "🀄️ 优选地址"
     },
     {
       "type": "selector",
@@ -832,25 +694,6 @@
     {
       "type": "selector",
       "tag": "🎮 游戏平台",
-      "outbounds": [
-        "🎯 全球直连",
-        "🚀 手动选择",
-        "🀄️ 优选地址",
-        "📁 文件传输",
-        "🇭🇰 香港节点",
-        "🇺🇸 美国节点",
-        "🇯🇵 日本节点",
-        "🇸🇬 新加坡节点",
-        "🇼🇸 台湾节点",
-        "🇰🇷 韩国节点",
-        "🌐 其他地区",
-        "♻️ 自动选择"
-      ],
-      "default": "🎯 全球直连"
-    },
-    {
-      "type": "selector",
-      "tag": "🎮 Steam",
       "outbounds": [
         "🎯 全球直连",
         "🚀 手动选择",
@@ -1200,12 +1043,7 @@
       },
       {
         "rule_set": [
-          "geosite-openai"
-        ],
-        "outbound": "🤖 ChatGPT"
-      },
-      {
-        "rule_set": [
+          "geosite-openai",
           "geosite-category-ai-!cn"
         ],
         "outbound": "🤖 AI服务"
@@ -1220,7 +1058,25 @@
         "rule_set": [
           "geosite-github"
         ],
-        "outbound": "🚀 GitHub"
+        "outbound": "💻 开发与下载"
+      },
+      {
+        "domain_suffix": [
+          "usemagpie.ai",
+          "synologydownload.com",
+          "pypi.org",
+          "pythonhosted.org",
+          "download.nvidia.com",
+          "ota-downloads.nvidia.com",
+          "mywhoosh.com"
+        ],
+        "outbound": "💻 开发与下载"
+      },
+      {
+        "domain_suffix": [
+          "bitwarden.com"
+        ],
+        "outbound": "🀄️ 优选地址"
       },
       {
         "rule_set": [
@@ -1232,7 +1088,7 @@
         "rule_set": [
           "geosite-steam"
         ],
-        "outbound": "🎮 Steam"
+        "outbound": "🎮 游戏平台"
       },
       {
         "rule_set": [
@@ -1267,7 +1123,12 @@
           "icloud-content.com",
           "cdn-apple.com",
           "icloud.com.cn",
-          "apple.com.cn"
+          "apple.com.cn",
+          "ls.apple.com",
+          "ls-apple.com.akadns.net",
+          "gdmf.apple.com",
+          "pba.apple.com",
+          "iphonesubmissions.apple.com"
         ],
         "outbound": "🍎 苹果中国"
       },
@@ -1346,12 +1207,7 @@
       },
       {
         "rule_set": [
-          "geosite-googlefcm"
-        ],
-        "outbound": "📢 谷歌FCM"
-      },
-      {
-        "rule_set": [
+          "geosite-googlefcm",
           "geosite-google"
         ],
         "outbound": "🇬 谷歌服务"
@@ -1367,42 +1223,6 @@
           "geosite-netflix"
         ],
         "outbound": "🎥 Netflix"
-      },
-      {
-        "rule_set": [
-          "geosite-disney"
-        ],
-        "outbound": "🎥 DisneyPlus"
-      },
-      {
-        "rule_set": [
-          "geosite-hbo"
-        ],
-        "outbound": "🎥 HBO"
-      },
-      {
-        "rule_set": [
-          "geosite-primevideo"
-        ],
-        "outbound": "🎥 PrimeVideo"
-      },
-      {
-        "rule_set": [
-          "geosite-category-emby"
-        ],
-        "outbound": "🎥 Emby"
-      },
-      {
-        "rule_set": [
-          "geosite-spotify"
-        ],
-        "outbound": "🎻 Spotify"
-      },
-      {
-        "rule_set": [
-          "geosite-bahamut"
-        ],
-        "outbound": "📺 Bahamut"
       },
       {
         "rule_set": [
@@ -1629,54 +1449,6 @@
         "type": "remote",
         "format": "binary",
         "url": "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/netflix.srs",
-        "http_client": "proxy-http",
-        "update_interval": "1d"
-      },
-      {
-        "tag": "geosite-disney",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/disney.srs",
-        "http_client": "proxy-http",
-        "update_interval": "1d"
-      },
-      {
-        "tag": "geosite-hbo",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/hbo.srs",
-        "http_client": "proxy-http",
-        "update_interval": "1d"
-      },
-      {
-        "tag": "geosite-primevideo",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/primevideo.srs",
-        "http_client": "proxy-http",
-        "update_interval": "1d"
-      },
-      {
-        "tag": "geosite-category-emby",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/category-emby.srs",
-        "http_client": "proxy-http",
-        "update_interval": "1d"
-      },
-      {
-        "tag": "geosite-spotify",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/spotify.srs",
-        "http_client": "proxy-http",
-        "update_interval": "1d"
-      },
-      {
-        "tag": "geosite-bahamut",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/bahamut.srs",
         "http_client": "proxy-http",
         "update_interval": "1d"
       },

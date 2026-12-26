@@ -23,6 +23,16 @@ proxy_groups: custom/proxy_groups.ini
 ignore_upstream_groups:
   - "🍎 苹果服务"
   - "Ⓜ️ 微软服务"
+  - "🤖 ChatGPT"
+  - "🚀 GitHub"
+  - "🎮 Steam"
+  - "📢 谷歌FCM"
+  - "🎥 DisneyPlus"
+  - "🎥 HBO"
+  - "🎥 PrimeVideo"
+  - "🎥 Emby"
+  - "🎻 Spotify"
+  - "📺 Bahamut"
 
 ops:
   - after: "ruleset=🎯 全球直连,[]GEOIP,private,no-resolve"
@@ -68,6 +78,45 @@ ops:
       ruleset=🎯 全球直连,[]DOMAIN-SUFFIX,tdnsv6.com
       ruleset=🎯 全球直连,[]DOMAIN-SUFFIX,tdnsvod1.cn
 
+  - replace: "ruleset=🤖 ChatGPT,[]GEOSITE,openai"
+    lines: |
+      ruleset=🤖 AI服务,[]GEOSITE,openai
+
+  - replace: "ruleset=🚀 GitHub,[]GEOSITE,github"
+    lines: |
+      ; 开发与大流量下载（原 GitHub 改名，默认走 📁 文件传输）
+      ruleset=💻 开发与下载,[]GEOSITE,github
+      ruleset=💻 开发与下载,[]DOMAIN-SUFFIX,usemagpie.ai
+      ruleset=💻 开发与下载,[]DOMAIN-SUFFIX,synologydownload.com
+      ruleset=💻 开发与下载,[]DOMAIN-SUFFIX,pypi.org
+      ruleset=💻 开发与下载,[]DOMAIN-SUFFIX,pythonhosted.org
+      ruleset=💻 开发与下载,[]DOMAIN-SUFFIX,download.nvidia.com
+      ruleset=💻 开发与下载,[]DOMAIN-SUFFIX,ota-downloads.nvidia.com
+      ruleset=💻 开发与下载,[]DOMAIN-SUFFIX,mywhoosh.com
+      ; Bitwarden 走优选地址
+      ruleset=🀄️ 优选地址,[]DOMAIN-SUFFIX,bitwarden.com
+
+  - replace: "ruleset=🎮 Steam,[]GEOSITE,steam"
+    lines: |
+      ruleset=🎮 游戏平台,[]GEOSITE,steam
+
+  - replace: "ruleset=📢 谷歌FCM,[]GEOSITE,googlefcm"
+    lines: |
+      ruleset=🇬 谷歌服务,[]GEOSITE,googlefcm
+
+  - replace: "ruleset=🎥 DisneyPlus,[]GEOSITE,disney"
+    lines: ""
+  - replace: "ruleset=🎥 HBO,[]GEOSITE,hbo"
+    lines: ""
+  - replace: "ruleset=🎥 PrimeVideo,[]GEOSITE,primevideo"
+    lines: ""
+  - replace: "ruleset=🎥 Emby,[]GEOSITE,category-emby"
+    lines: ""
+  - replace: "ruleset=🎻 Spotify,[]GEOSITE,spotify"
+    lines: ""
+  - replace: "ruleset=📺 Bahamut,[]GEOSITE,bahamut"
+    lines: ""
+
   - replace: "ruleset=🍎 苹果服务,[]GEOSITE,apple"
     lines: |
       ; 美区 App Store：走美国节点。须在苹果中国之前，避免被直连/17.0.0.0/8 吃掉。AppleTV+ 的 itunes 主机已在上一行命中。
@@ -81,6 +130,11 @@ ops:
       ruleset=🍎 苹果中国,[]DOMAIN-SUFFIX,cdn-apple.com
       ruleset=🍎 苹果中国,[]DOMAIN-SUFFIX,icloud.com.cn
       ruleset=🍎 苹果中国,[]DOMAIN-SUFFIX,apple.com.cn
+      ruleset=🍎 苹果中国,[]DOMAIN-SUFFIX,ls.apple.com
+      ruleset=🍎 苹果中国,[]DOMAIN-SUFFIX,ls-apple.com.akadns.net
+      ruleset=🍎 苹果中国,[]DOMAIN-SUFFIX,gdmf.apple.com
+      ruleset=🍎 苹果中国,[]DOMAIN-SUFFIX,pba.apple.com
+      ruleset=🍎 苹果中国,[]DOMAIN-SUFFIX,iphonesubmissions.apple.com
       ; Apple Pay / 钱包：强制直连（避免落入漏网之鱼走海外节点触发银行/银联风控）
       ruleset=🎯 全球直连,[]DOMAIN-SUFFIX,apple-pay.com
       ruleset=🎯 全球直连,[]DOMAIN-SUFFIX,applepay.com
