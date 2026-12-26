@@ -75,7 +75,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          OUTPUTS="clash shadowrocket overwrite/Clash_Mi_Merge.js overwrite/Clash_Mi_Merge.yaml"
+          OUTPUTS="clash shadowrocket singbox overwrite/Clash_Mi_Merge.js overwrite/Clash_Mi_Merge.yaml"
           if git diff --quiet -- $OUTPUTS && [ -z "$(git ls-files --others --exclude-standard -- $OUTPUTS)" ]; then
             echo "No output changes."
             exit 0

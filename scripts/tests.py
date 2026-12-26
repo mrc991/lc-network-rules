@@ -356,10 +356,75 @@ def test_overwrites() -> None:
         _fail("AdBlock files must be removed")
 
 
+def test_singbox_template() -> None:
+    import json
+    import build_singbox
+
+    tpl_path = ROOT / "singbox" / "ios_singbox_template.json"
+    flt_path = ROOT / "singbox" / "group_filters.json"
+    tpl_txt = tpl_path.read_text(encoding="utf-8")
+    flt_txt = flt_path.read_text(encoding="utf-8")
+    if tpl_txt != json.dumps(build_singbox.render_template(), ensure_ascii=False, indent=2) + "\n":
+        _fail("singbox/ios_singbox_template.json is stale; run scripts/build_singbox.py")
+    if flt_txt != json.dumps(build_singbox.render_filters(), ensure_ascii=False, indent=2) + "\n":
+        _fail("singbox/group_filters.json is stale; run scripts/build_singbox.py")
+
+    cfg = json.loads(tpl_txt)
+    flt = json.loads(flt_txt)
+    # 1. 不含任何节点密钥或 Tailscale auth_key
+    for forbidden in ("tskey-auth-", "cfworkerssub.bigrich.cc", "password", "uuid"):
+        if forbidden in tpl_txt:
+            _fail(f"singbox template must not contain sensitive token/key: {forbidden}")
+    # 2. Tailscale endpoint 与 MagicDNS、内网路由
+    eps = cfg.get("endpoints") or []
+    if not any(e.get("type") == "tailscale" and e.get("tag") == "ts-ep" and e.get("accept_routes") is True for e in eps):
+        _fail("singbox template missing tailscale endpoint ts-ep")
+    dns_tags = {s["tag"] for s in cfg["dns"]["servers"]}
+    if "dns_ts" not in dns_tags or "dns_fakeip" not in dns_tags:
+        _fail("singbox template missing dns_ts or dns_fakeip")
+    # 3. 引用闭合
+    out_tags = {o["tag"] for o in cfg["outbounds"]}
+    ep_tags = {e["tag"] for e in eps}
+    targets = out_tags | ep_tags
+    rs_tags = {r["tag"] for r in cfg["route"]["rule_set"]}
+    for o in cfg["outbounds"]:
+        for sub in o.get("outbounds", []):
+            if sub not in targets:
+                _fail(f"singbox dangling outbound ref: {o['tag']} -> {sub}")
+    for r in cfg["route"]["rules"]:
+        if "outbound" in r and r["outbound"] not in targets:
+            _fail(f"singbox dangling route target: {r['outbound']}")
+        for rs in r.get("rule_set", []):
+            if rs not in rs_tags:
+                _fail(f"singbox dangling rule_set: {rs}")
+    # 4. 同规则多字段防误 AND（仅允许 UDP+443 QUIC 拦截）
+    cond_keys = {"domain", "domain_suffix", "domain_keyword", "domain_regex", "ip_cidr", "rule_set", "network", "port", "protocol", "query_type"}
+    for r in cfg["dns"]["rules"]:
+        if len(set(r.keys()) & cond_keys) > 1:
+            _fail(f"singbox dns rule has unintended multi-condition AND: {r}")
+    for r in cfg["route"]["rules"]:
+        if len(set(r.keys()) & cond_keys) > 1 and not (r.get("network") == "udp" and r.get("port") == 443):
+            _fail(f"singbox route rule has unintended multi-condition AND: {r}")
+    # 5. 分流关键顺序：美区 App Store 在苹果中国之前，三大内网在 geoip-private 之前
+    rrules = cfg["route"]["rules"]
+    idx_lan = next(i for i, r in enumerate(rrules) if r.get("outbound") == "🔗 Tailscale 内网")
+    idx_priv = next(i for i, r in enumerate(rrules) if "geoip-private" in (r.get("rule_set") or []))
+    if idx_lan >= idx_priv:
+        _fail("singbox Tailscale LAN subnets must precede geoip-private")
+    idx_store = next(i for i, r in enumerate(rrules) if r.get("outbound") == "🍎 App Store")
+    idx_apcn = next(i for i, r in enumerate(rrules) if r.get("outbound") == "🍎 苹果中国")
+    if idx_store >= idx_apcn:
+        _fail("singbox US App Store must precede Apple CN")
+    # 6. 分组过滤表覆盖所有地区正则组
+    for g in flt["regex_groups"]:
+        if g not in out_tags:
+            _fail(f"singbox group_filters references missing group: {g}")
+
+
 def main() -> None:
     for fn in (test_overlay_anchor_guard, test_clash_ini, test_dns_helpers, test_priority_us_appstore_and_unionpay,
                test_overlay_order_appletv_then_appstore, test_list_name_mapping, test_rewrite_general_doh,
-               test_shadowrocket_conf, test_overwrites):
+               test_shadowrocket_conf, test_overwrites, test_singbox_template):
         fn()
         print(f"ok  {fn.__name__}")
     print("tests: all passed")

@@ -11,6 +11,8 @@ LC 个人分流规则。上游原版 + 本仓库定制，由 GitHub Actions 每�
 | Clash Mi JS 覆写（备用，一般不用） | `https://testingcf.jsdelivr.net/gh/mrc991/lc-network-rules@main/overwrite/Clash_Mi_Merge.js` |
 | OpenClash 覆写模块 LC_AnyDesk | `https://testingcf.jsdelivr.net/gh/mrc991/lc-network-rules@main/overwrite/LC_AnyDesk.conf` |
 | Shadowrocket 配置（带广告拦截） | `https://testingcf.jsdelivr.net/gh/mrc991/lc-network-rules@main/shadowrocket/Custom_Shadowrocket_whitelist_ad.conf` |
+| iOS sing-box 规则模板（1.12–1.14，含 Tailscale，零节点密钥） | `https://raw.githubusercontent.com/mrc991/lc-network-rules/main/singbox/ios_singbox_template.json` |
+| iOS sing-box 分组过滤表（供 CF-Workers-SUB 动态合成） | `https://raw.githubusercontent.com/mrc991/lc-network-rules/main/singbox/group_filters.json` |
 
 jsDelivr 有缓存，急用时把 `testingcf.jsdelivr.net/gh/mrc991/lc-network-rules@main/` 换成 `raw.githubusercontent.com/mrc991/lc-network-rules/main/`。
 
@@ -30,6 +32,7 @@ overwrite/
   openclash_fake_filter_anydesk.snippet  路由 fake-ip-filter 片段（手改）
 clash/                   Custom_Clash.ini（生成）
 shadowrocket/            Shadowrocket 配置（生成）
+singbox/                 iOS sing-box 规则模板与分组过滤表（生成，供 CF-Workers-SUB 动态合成）
 upstream.lock            本次产物使用的上游 commit（生成）
 scripts/                 构建与测试
 ```
