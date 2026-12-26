@@ -311,6 +311,8 @@ def render_template() -> dict[str, Any]:
     dns_rules: list[dict[str, Any]] = [
         {"domain_suffix": ["ts.net"], "server": "dns_ts"},
         {"query_type": ["AAAA"], "action": "reject"},
+        {"clash_mode": "global", "query_type": ["A"], "server": "dns_fakeip"},
+        {"clash_mode": "direct", "server": "dns_direct"},
         {"domain": ["stun.qq.com", "stun.miwifi.com", "stun.syncthing.net"], "server": "dns_direct"},
         {"domain_regex": [r"^(stun[0-9]*|turn[0-9]*)\."], "action": "reject"},
         {"domain_suffix": ["stunserver.org"], "action": "reject"},
@@ -386,6 +388,8 @@ def render_template() -> dict[str, Any]:
                 {"ip_cidr": ["100.64.0.0/10", "fd7a:115c:a1e0::/48"], "outbound": "ts-ep"},
                 {"domain_suffix": ["ts.net"], "outbound": "ts-ep"},
                 {"ip_cidr": ["192.168.8.0/24", "192.168.66.0/24", "192.168.100.0/24"], "outbound": "🔗 Tailscale 内网"},
+                {"clash_mode": "global", "outbound": "🚀 手动选择"},
+                {"clash_mode": "direct", "outbound": "🎯 全球直连"},
                 {"network": "udp", "port": 443, "action": "reject"},
                 {
                     "domain": [
@@ -602,7 +606,10 @@ def render_template() -> dict[str, Any]:
                 "enabled": True,
                 "store_fakeip": True,
                 "store_dns": True,
-            }
+            },
+            "clash_api": {
+                "default_mode": "rule",
+            },
         },
     }
 

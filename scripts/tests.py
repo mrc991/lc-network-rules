@@ -451,6 +451,14 @@ def test_singbox_template() -> None:
             _fail(f"singbox template still contains retired/merged group: {retired}")
     if "💻 开发与下载" not in out_tags:
         _fail("singbox template missing 💻 开发与下载")
+    # 7. clash_mode (rule / global / direct) 支持：SFI Dashboard 模式切换器，且位于 Tailscale 内网路由之后
+    clash_api = (cfg.get("experimental") or {}).get("clash_api") or {}
+    if clash_api.get("default_mode") != "rule" or "external_controller" in clash_api:
+        _fail(f"singbox clash_api must set default_mode=rule without exposing external_controller: {clash_api}")
+    idx_global = next((i for i, r in enumerate(rrules) if r.get("clash_mode") == "global" and r.get("outbound") == "🚀 手动选择"), -1)
+    idx_direct = next((i for i, r in enumerate(rrules) if r.get("clash_mode") == "direct" and r.get("outbound") == "🎯 全球直连"), -1)
+    if not (idx_lan < idx_global < idx_direct < idx_priv):
+        _fail(f"singbox clash_mode order wrong: lan={idx_lan} global={idx_global} direct={idx_direct} priv={idx_priv}")
 
 
 def main() -> None:
