@@ -44,6 +44,17 @@
         "action": "reject"
       },
       {
+        "clash_mode": "global",
+        "query_type": [
+          "A"
+        ],
+        "server": "dns_fakeip"
+      },
+      {
+        "clash_mode": "direct",
+        "server": "dns_direct"
+      },
+      {
         "domain": [
           "stun.qq.com",
           "stun.miwifi.com",
@@ -872,6 +883,14 @@
         "outbound": "🔗 Tailscale 内网"
       },
       {
+        "clash_mode": "global",
+        "outbound": "🚀 手动选择"
+      },
+      {
+        "clash_mode": "direct",
+        "outbound": "🎯 全球直连"
+      },
+      {
         "network": "udp",
         "port": 443,
         "action": "reject"
@@ -1550,6 +1569,9 @@
       "enabled": true,
       "store_fakeip": true,
       "store_dns": true
+    },
+    "clash_api": {
+      "default_mode": "rule"
     }
   }
 }
