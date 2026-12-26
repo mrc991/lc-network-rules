@@ -69,12 +69,6 @@ GEOSITE_SETS: list[str] = [
     "google",
     "tiktok",
     "netflix",
-    "disney",
-    "hbo",
-    "primevideo",
-    "category-emby",
-    "spotify",
-    "bahamut",
     "category-entertainment",
     "category-ecommerce",
     "gfw",
@@ -160,6 +154,9 @@ def _convert_fakeip_filter() -> tuple[list[str], list[str], list[str]]:
     # 补充前置直连高优先级单域名，保证走真实 IP 解析
     for extra in ("homebistro.bigrich.cc", "bsc-rpc.publicnode.com", "api.gopluslabs.io"):
         add_d(extra)
+    # 补充苹果中国漏网域名走真实国内 IP 解析
+    for ap_cn in ("ls.apple.com", "ls-apple.com.akadns.net", "gdmf.apple.com", "pba.apple.com", "iphonesubmissions.apple.com"):
+        add_s(ap_cn)
 
     return domains, suffixes, regexes
 
@@ -209,8 +206,7 @@ def _build_groups() -> list[dict[str, Any]]:
         _urltest("♻️ 自动选择", ph),
         _selector("💬 即时通讯", ["🚀 手动选择", "🀄️ 优选地址", "📁 文件传输"] + common_tail),
         _selector("🌐 社交媒体", ["🚀 手动选择", "🀄️ 优选地址", "📁 文件传输"] + common_tail),
-        _selector("🚀 GitHub", ["📁 文件传输", "🚀 手动选择", "🀄️ 优选地址"] + common_tail),
-        _selector("🤖 ChatGPT", ["🀄️ 优选地址", "📁 文件传输", "🚀 手动选择"] + common_tail),
+        _selector("💻 开发与下载", ["📁 文件传输", "🚀 手动选择", "🀄️ 优选地址"] + common_tail),
         _selector("🤖 AI服务", ["🀄️ 优选地址", "📁 文件传输", "🚀 手动选择"] + common_tail),
         _selector(
             "📈 Crypto",
@@ -230,21 +226,6 @@ def _build_groups() -> list[dict[str, Any]]:
             + [x for x in common_tail if x != "🇭🇰 香港节点"],
         ),
         _selector(
-            "🎥 DisneyPlus",
-            ["🇭🇰 香港节点", "🚀 手动选择", "🀄️ 优选地址", "📁 文件传输"]
-            + [x for x in common_tail if x != "🇭🇰 香港节点"],
-        ),
-        _selector(
-            "🎥 HBO",
-            ["🇭🇰 香港节点", "🚀 手动选择", "🀄️ 优选地址", "📁 文件传输"]
-            + [x for x in common_tail if x != "🇭🇰 香港节点"],
-        ),
-        _selector(
-            "🎥 PrimeVideo",
-            ["🇭🇰 香港节点", "🚀 手动选择", "🀄️ 优选地址", "📁 文件传输"]
-            + [x for x in common_tail if x != "🇭🇰 香港节点"],
-        ),
-        _selector(
             "🎥 AppleTV+",
             ["🇭🇰 香港节点", "🚀 手动选择", "🀄️ 优选地址", "📁 文件传输"]
             + [x for x in common_tail if x != "🇭🇰 香港节点"],
@@ -255,17 +236,6 @@ def _build_groups() -> list[dict[str, Any]]:
             + [x for x in common_tail if x not in ("🇺🇸 美国节点", "🇭🇰 香港节点")],
         ),
         _selector(
-            "🎥 Emby",
-            ["🇭🇰 香港节点", "🚀 手动选择", "🀄️ 优选地址", "📁 文件传输"]
-            + [x for x in common_tail if x != "🇭🇰 香港节点"],
-        ),
-        _selector(
-            "🎻 Spotify",
-            ["🇭🇰 香港节点", "🚀 手动选择", "🀄️ 优选地址", "📁 文件传输"]
-            + [x for x in common_tail if x != "🇭🇰 香港节点"],
-        ),
-        _selector("📺 Bahamut", ["🇼🇸 台湾节点", "🚀 手动选择", "🎯 全球直连"]),
-        _selector(
             "🌎 国外媒体",
             ["🇺🇸 美国节点", "🚀 手动选择", "🀄️ 优选地址", "📁 文件传输"]
             + [x for x in common_tail if x != "🇺🇸 美国节点"],
@@ -275,7 +245,6 @@ def _build_groups() -> list[dict[str, Any]]:
             ["🇺🇸 美国节点", "🚀 手动选择", "🀄️ 优选地址", "📁 文件传输"]
             + [x for x in common_tail if x != "🇺🇸 美国节点"],
         ),
-        _selector("📢 谷歌FCM", ["🀄️ 优选地址", "📁 文件传输", "🚀 手动选择"] + common_tail),
         _selector("🇬 谷歌服务", ["🀄️ 优选地址", "📁 文件传输", "🚀 手动选择"] + common_tail),
         _selector(
             "🍎 苹果中国",
@@ -289,11 +258,6 @@ def _build_groups() -> list[dict[str, Any]]:
         ),
         _selector(
             "🎮 游戏平台",
-            ["🎯 全球直连", "🚀 手动选择", "🀄️ 优选地址", "📁 文件传输", "🇭🇰 香港节点", "🇺🇸 美国节点"]
-            + [x for x in common_tail if x not in ("🎯 全球直连", "🇭🇰 香港节点", "🇺🇸 美国节点")],
-        ),
-        _selector(
-            "🎮 Steam",
             ["🎯 全球直连", "🚀 手动选择", "🀄️ 优选地址", "📁 文件传输", "🇭🇰 香港节点", "🇺🇸 美国节点"]
             + [x for x in common_tail if x not in ("🎯 全球直连", "🇭🇰 香港节点", "🇺🇸 美国节点")],
         ),
@@ -546,12 +510,24 @@ def render_template() -> dict[str, Any]:
                     "outbound": "🎯 全球直连",
                 },
                 {"rule_set": ["geosite-category-communication"], "outbound": "💬 即时通讯"},
-                {"rule_set": ["geosite-openai"], "outbound": "🤖 ChatGPT"},
-                {"rule_set": ["geosite-category-ai-!cn"], "outbound": "🤖 AI服务"},
+                {"rule_set": ["geosite-openai", "geosite-category-ai-!cn"], "outbound": "🤖 AI服务"},
                 {"rule_set": ["geosite-category-social-media-!cn"], "outbound": "🌐 社交媒体"},
-                {"rule_set": ["geosite-github"], "outbound": "🚀 GitHub"},
+                {"rule_set": ["geosite-github"], "outbound": "💻 开发与下载"},
+                {
+                    "domain_suffix": [
+                        "usemagpie.ai",
+                        "synologydownload.com",
+                        "pypi.org",
+                        "pythonhosted.org",
+                        "download.nvidia.com",
+                        "ota-downloads.nvidia.com",
+                        "mywhoosh.com",
+                    ],
+                    "outbound": "💻 开发与下载",
+                },
+                {"domain_suffix": ["bitwarden.com"], "outbound": "🀄️ 优选地址"},
                 {"rule_set": ["geosite-category-speedtest"], "outbound": "🚀 测速工具"},
-                {"rule_set": ["geosite-steam"], "outbound": "🎮 Steam"},
+                {"rule_set": ["geosite-steam"], "outbound": "🎮 游戏平台"},
                 {"rule_set": ["geosite-youtube"], "outbound": "📹 YouTube"},
                 {"rule_set": ["geosite-apple-tvplus"], "outbound": "🎥 AppleTV+"},
                 {
@@ -566,6 +542,11 @@ def render_template() -> dict[str, Any]:
                         "cdn-apple.com",
                         "icloud.com.cn",
                         "apple.com.cn",
+                        "ls.apple.com",
+                        "ls-apple.com.akadns.net",
+                        "gdmf.apple.com",
+                        "pba.apple.com",
+                        "iphonesubmissions.apple.com",
                     ],
                     "outbound": "🍎 苹果中国",
                 },
@@ -599,16 +580,9 @@ def render_template() -> dict[str, Any]:
                     "outbound": "🎯 全球直连",
                 },
                 {"ip_cidr": ["47.246.0.0/16", "47.251.0.0/16", "47.88.0.0/17"], "outbound": "🎯 全球直连"},
-                {"rule_set": ["geosite-googlefcm"], "outbound": "📢 谷歌FCM"},
-                {"rule_set": ["geosite-google"], "outbound": "🇬 谷歌服务"},
+                {"rule_set": ["geosite-googlefcm", "geosite-google"], "outbound": "🇬 谷歌服务"},
                 {"rule_set": ["geosite-tiktok"], "outbound": "🎶 TikTok"},
                 {"rule_set": ["geosite-netflix"], "outbound": "🎥 Netflix"},
-                {"rule_set": ["geosite-disney"], "outbound": "🎥 DisneyPlus"},
-                {"rule_set": ["geosite-hbo"], "outbound": "🎥 HBO"},
-                {"rule_set": ["geosite-primevideo"], "outbound": "🎥 PrimeVideo"},
-                {"rule_set": ["geosite-category-emby"], "outbound": "🎥 Emby"},
-                {"rule_set": ["geosite-spotify"], "outbound": "🎻 Spotify"},
-                {"rule_set": ["geosite-bahamut"], "outbound": "📺 Bahamut"},
                 {"rule_set": ["geosite-category-entertainment"], "outbound": "🌎 国外媒体"},
                 {"rule_set": ["geosite-category-ecommerce"], "outbound": "🛒 国外电商"},
                 {"rule_set": ["geosite-gfw"], "outbound": "🚀 手动选择"},

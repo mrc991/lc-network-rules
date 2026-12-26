@@ -70,8 +70,8 @@ import sys, yaml
 for f in sys.argv[1:]:
     sub = yaml.safe_load(open(f, encoding="utf-8"))
     groups = {g["name"] for g in sub.get("proxy-groups", [])}
-    assert len(groups) >= 40, f"{f}: too few groups: {len(groups)}"
-    assert "🍎 App Store" in groups and "🎥 TV Box" in groups, f"{f}: custom groups missing"
+    assert len(groups) >= 30, f"{f}: too few groups: {len(groups)}"
+    assert "🍎 App Store" in groups and "🎥 TV Box" in groups and "💻 开发与下载" in groups, f"{f}: custom groups missing"
     rules = sub.get("rules", [])
     assert any(r.startswith("GEOIP,cn,") and r.endswith("no-resolve") for r in rules), f"{f}: GEOIP,cn no-resolve missing"
 EOF
