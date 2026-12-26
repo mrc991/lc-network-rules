@@ -3,7 +3,7 @@
 # rules = 源文件 prepend-rules + 同一模板 clash/Custom_Clash.ini 经 subconverter 展开的完整订阅规则。
 # Clash Mi 的 YAML 覆写对列表整体替换，所以这里的 rules 会替换订阅 rules，等效于把 prepend-rules 放到最前。
 # 注意：find-process-mode 会被 Clash Mi「核心设置 → 进程匹配模式」再覆盖，每台机器需在 App 里设为 always。
-# 订阅：1987 条，前置：70 条，合计：2057 条
+# 订阅：1994 条，前置：70 条，合计：2064 条
 ipv6: false
 allow-lan: false
 bind-address: 127.0.0.1
@@ -2249,12 +2249,20 @@ rules:
 - DOMAIN-SUFFIX,tdnsv6.com,🎯 全球直连
 - DOMAIN-SUFFIX,tdnsvod1.cn,🎯 全球直连
 - GEOSITE,category-communication,💬 即时通讯
-- GEOSITE,openai,🤖 ChatGPT
+- GEOSITE,openai,🤖 AI服务
 - GEOSITE,category-ai-!cn,🤖 AI服务
 - GEOSITE,category-social-media-!cn,🌐 社交媒体
-- GEOSITE,github,🚀 GitHub
+- GEOSITE,github,💻 开发与下载
+- DOMAIN-SUFFIX,usemagpie.ai,💻 开发与下载
+- DOMAIN-SUFFIX,synologydownload.com,💻 开发与下载
+- DOMAIN-SUFFIX,pypi.org,💻 开发与下载
+- DOMAIN-SUFFIX,pythonhosted.org,💻 开发与下载
+- DOMAIN-SUFFIX,download.nvidia.com,💻 开发与下载
+- DOMAIN-SUFFIX,ota-downloads.nvidia.com,💻 开发与下载
+- DOMAIN-SUFFIX,mywhoosh.com,💻 开发与下载
+- DOMAIN-SUFFIX,bitwarden.com,🀄️ 优选地址
 - GEOSITE,category-speedtest,🚀 测速工具
-- GEOSITE,steam,🎮 Steam
+- GEOSITE,steam,🎮 游戏平台
 - GEOSITE,youtube,📹 YouTube
 - GEOSITE,apple-tvplus,🎥 AppleTV+
 - DOMAIN-SUFFIX,apps.apple.com,🍎 App Store
@@ -2267,6 +2275,11 @@ rules:
 - DOMAIN-SUFFIX,cdn-apple.com,🍎 苹果中国
 - DOMAIN-SUFFIX,icloud.com.cn,🍎 苹果中国
 - DOMAIN-SUFFIX,apple.com.cn,🍎 苹果中国
+- DOMAIN-SUFFIX,ls.apple.com,🍎 苹果中国
+- DOMAIN-SUFFIX,ls-apple.com.akadns.net,🍎 苹果中国
+- DOMAIN-SUFFIX,gdmf.apple.com,🍎 苹果中国
+- DOMAIN-SUFFIX,pba.apple.com,🍎 苹果中国
+- DOMAIN-SUFFIX,iphonesubmissions.apple.com,🍎 苹果中国
 - DOMAIN-SUFFIX,apple-pay.com,🎯 全球直连
 - DOMAIN-SUFFIX,applepay.com,🎯 全球直连
 - DOMAIN-SUFFIX,applepaycash.cn,🎯 全球直连
@@ -2337,16 +2350,10 @@ rules:
 - DOMAIN-SUFFIX,cloudpay.com.cn,🎯 全球直连
 - DOMAIN-SUFFIX,airepay.net,🎯 全球直连
 - DOMAIN-SUFFIX,chinapayhongkong.com,🎯 全球直连
-- GEOSITE,googlefcm,📢 谷歌FCM
+- GEOSITE,googlefcm,🇬 谷歌服务
 - GEOSITE,google,🇬 谷歌服务
 - GEOSITE,tiktok,🎶 TikTok
 - GEOSITE,netflix,🎥 Netflix
-- GEOSITE,disney,🎥 DisneyPlus
-- GEOSITE,hbo,🎥 HBO
-- GEOSITE,primevideo,🎥 PrimeVideo
-- GEOSITE,category-emby,🎥 Emby
-- GEOSITE,spotify,🎻 Spotify
-- GEOSITE,bahamut,📺 Bahamut
 - GEOSITE,category-entertainment,🌎 国外媒体
 - GEOSITE,category-ecommerce,🛒 国外电商
 - GEOSITE,gfw,🚀 手动选择
