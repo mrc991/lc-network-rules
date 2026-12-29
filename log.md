@@ -205,3 +205,14 @@
 - 是否已推送远端：本条随功能分支 push 提交，并合入 `main`。
 - 跨仓库联动影响：无。三台路由器未改。
 - 可迁移经验：无
+
+## 2026-12-29（Magpie 更新域名 usemagpie.ai 改直连）
+
+- 任务目标：把 Magpie 更新域名 `usemagpie.ai` 从 `💻 开发与下载` 改为 `🎯 全球直连`。
+- 分支名：`feat/magpie-direct`
+- 修改文件：`custom/clash-overlay.yaml`、`scripts/build_singbox.py`、`scripts/tests.py`、`README.md`、`log.md`，以及生成物 `clash/Custom_Clash.ini`、`shadowrocket/Custom_Shadowrocket_whitelist_ad.conf`、`overwrite/Clash_Mi_Merge.yaml`、`singbox/ios_singbox_template.json`。
+- 改动内容与原因：LC 要求只改 Magpie 这一段。`DOMAIN-SUFFIX,usemagpie.ai` 改为 `🎯 全球直连`，并放到 `GEOSITE,github` 之前。`GEOSITE,github` 与 pypi / nvidia / synologydownload / mywhoosh 仍走 `💻 开发与下载`。未改策略组选中节点，未改三台路由器。
+- 验证命令及结果：`uv run --python 3.12 --with pyyaml python scripts/build_singbox.py` 成功；`uv run --python 3.12 --with pyyaml python scripts/tests.py` 10 项 all passed；`git diff --check` 通过。未跑 `scripts/e2e_clash.sh`。
+- 是否已推送远端：否。仅本地提交，未推送、未开 PR。
+- 跨仓库联动影响：工作区 `4.project/GitHub/lc-network-rules/README.md` 与 `log.md` 同步备注。本机 GUI.for.SingBox 运行配置未改。三台路由器未改。
+- 可迁移经验：`[Cue: 只改开发与下载里某一个域名的出口] -> [Lesson: clash-overlay、build_singbox.py 的 domain_suffix 列表、Custom_Clash.ini、Shadowrocket、Clash Mi 展开规则和 singbox 模板要一起改；只改 overlay 时 iOS sing-box 模板不会跟着变]`

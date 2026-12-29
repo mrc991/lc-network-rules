@@ -516,10 +516,10 @@ def render_template() -> dict[str, Any]:
                 {"rule_set": ["geosite-category-communication"], "outbound": "💬 即时通讯"},
                 {"rule_set": ["geosite-openai", "geosite-category-ai-!cn"], "outbound": "🤖 AI服务"},
                 {"rule_set": ["geosite-category-social-media-!cn"], "outbound": "🌐 社交媒体"},
+                {"domain_suffix": ["usemagpie.ai"], "outbound": "🎯 全球直连"},
                 {"rule_set": ["geosite-github"], "outbound": "💻 开发与下载"},
                 {
                     "domain_suffix": [
-                        "usemagpie.ai",
                         "synologydownload.com",
                         "pypi.org",
                         "pythonhosted.org",

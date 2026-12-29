@@ -89,3 +89,4 @@ python scripts/build.py && python scripts/tests.py
 - Clash Mi 更新远程覆写并重新应用配置后，检查实际生效规则和连接：AnyDesk 应命中 `DomainSuffix`，出口为 `DIRECT`。
 - HomeBistro（家里访问 / 局域网识别）：`custom/Clash_Mi_Merge.src.yaml` 前置 `DOMAIN,homebistro.bigrich.cc,DIRECT`，让 Cloudflare 看到家庭公网出口；应用侧靠 `/api/net/beacon` + `/api/net/hint` 判断「是否在家」并自动跳到局域网地址。家里路由 MT6000 的 `openclash_custom_rules.list` 有同一条（2026-10-24 加）。代理出口 IP（45.62.118.67 / 192.210.136.225）在应用侧被排除，避免在外网被误判。
 - 链上查询直连（2026-12-25，同日收窄）：只保留 `bsc-rpc.publicnode.com`、`api.gopluslabs.io` 为 `DOMAIN` → `DIRECT`，紧跟 QUIC 拦截之后；同一两条写入 `custom/clash-overlay.yaml`（订阅模板与 Shadowrocket）。已去掉 `api.dexscreener.com` 与 `api.mainnet-beta.solana.com`。未改 `fake-ip-filter`，未改三台路由器。
+- Magpie 更新（2026-12-29）：`DOMAIN-SUFFIX,usemagpie.ai` 改为 `🎯 全球直连`。`GEOSITE,github` 以及 pypi / nvidia / synologydownload / mywhoosh 仍走 `💻 开发与下载`。未改三台路由器。
