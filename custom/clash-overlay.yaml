@@ -84,9 +84,10 @@ ops:
 
   - replace: "ruleset=🚀 GitHub,[]GEOSITE,github"
     lines: |
+      ; Magpie 更新域名直连（usemagpie.ai 实测可直连；GitHub 本体仍走开发与下载）
+      ruleset=🎯 全球直连,[]DOMAIN-SUFFIX,usemagpie.ai
       ; 开发与大流量下载（原 GitHub 改名，默认走 📁 文件传输）
       ruleset=💻 开发与下载,[]GEOSITE,github
-      ruleset=💻 开发与下载,[]DOMAIN-SUFFIX,usemagpie.ai
       ruleset=💻 开发与下载,[]DOMAIN-SUFFIX,synologydownload.com
       ruleset=💻 开发与下载,[]DOMAIN-SUFFIX,pypi.org
       ruleset=💻 开发与下载,[]DOMAIN-SUFFIX,pythonhosted.org

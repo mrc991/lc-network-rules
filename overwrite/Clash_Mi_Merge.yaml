@@ -2276,7 +2276,7 @@ rules:
 - GEOSITE,category-ai-!cn,🤖 AI服务
 - GEOSITE,category-social-media-!cn,🌐 社交媒体
 - GEOSITE,github,💻 开发与下载
-- DOMAIN-SUFFIX,usemagpie.ai,💻 开发与下载
+- DOMAIN-SUFFIX,usemagpie.ai,🎯 全球直连
 - DOMAIN-SUFFIX,synologydownload.com,💻 开发与下载
 - DOMAIN-SUFFIX,pypi.org,💻 开发与下载
 - DOMAIN-SUFFIX,pythonhosted.org,💻 开发与下载
