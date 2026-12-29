@@ -3,7 +3,7 @@
 # rules = 源文件 prepend-rules + 同一模板 clash/Custom_Clash.ini 经 subconverter 展开的完整订阅规则。
 # Clash Mi 的 YAML 覆写对列表整体替换，所以这里的 rules 会替换订阅 rules，等效于把 prepend-rules 放到最前。
 # 注意：find-process-mode 会被 Clash Mi「核心设置 → 进程匹配模式」再覆盖，每台机器需在 App 里设为 always。
-# 订阅：2014 条，前置：70 条，合计：2084 条
+# 订阅：2017 条，前置：70 条，合计：2087 条
 ipv6: false
 allow-lan: false
 bind-address: 127.0.0.1
@@ -1429,6 +1429,7 @@ rules:
 - DOMAIN-SUFFIX,qianyuanshutou.com,🎯 全球直连
 - DOMAIN-SUFFIX,qiaoqiaoyun.com,🎯 全球直连
 - DOMAIN-SUFFIX,qiaoxuesi.com,🎯 全球直连
+- DOMAIN-SUFFIX,qibook.com,🎯 全球直连
 - DOMAIN-SUFFIX,qingjiansoft.com,🎯 全球直连
 - DOMAIN-SUFFIX,qinglue.com,🎯 全球直连
 - DOMAIN-SUFFIX,qiongshu.net,🎯 全球直连
@@ -1517,6 +1518,7 @@ rules:
 - DOMAIN-SUFFIX,shuqiandiqiu.com,🎯 全球直连
 - DOMAIN-SUFFIX,shytkjgs.com,🎯 全球直连
 - DOMAIN-SUFFIX,shyxhy.com,🎯 全球直连
+- DOMAIN-SUFFIX,sinocld.com,🎯 全球直连
 - DOMAIN-SUFFIX,sisiim.com,🎯 全球直连
 - DOMAIN-SUFFIX,sixloy428.top,🎯 全球直连
 - DOMAIN-SUFFIX,sjchess.com,🎯 全球直连
@@ -1724,6 +1726,7 @@ rules:
 - DOMAIN-SUFFIX,wuhanjijin.com,🎯 全球直连
 - DOMAIN-SUFFIX,wwwh.eu.org,🎯 全球直连
 - DOMAIN-SUFFIX,wwwwqq.com,🎯 全球直连
+- DOMAIN-SUFFIX,wx-gascloud.com,🎯 全球直连
 - DOMAIN-SUFFIX,wxdw.top,🎯 全球直连
 - DOMAIN-SUFFIX,wyswgb.com,🎯 全球直连
 - DOMAIN-SUFFIX,x-gpu.com,🎯 全球直连
