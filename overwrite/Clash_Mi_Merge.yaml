@@ -3,7 +3,7 @@
 # rules = 源文件 prepend-rules + 同一模板 clash/Custom_Clash.ini 经 subconverter 展开的完整订阅规则。
 # Clash Mi 的 YAML 覆写对列表整体替换，所以这里的 rules 会替换订阅 rules，等效于把 prepend-rules 放到最前。
 # 注意：find-process-mode 会被 Clash Mi「核心设置 → 进程匹配模式」再覆盖，每台机器需在 App 里设为 always。
-# 订阅：2022 条，前置：70 条，合计：2092 条
+# 订阅：2029 条，前置：70 条，合计：2099 条
 ipv6: false
 allow-lan: false
 bind-address: 127.0.0.1
@@ -418,6 +418,7 @@ rules:
 - DOMAIN-SUFFIX,17van.com,🎯 全球直连
 - DOMAIN-SUFFIX,18927710.com,🎯 全球直连
 - DOMAIN-SUFFIX,1996999.xyz,🎯 全球直连
+- DOMAIN-SUFFIX,1lg35zb.cc,🎯 全球直连
 - DOMAIN-SUFFIX,1o057bolbb.com,🎯 全球直连
 - DOMAIN-SUFFIX,1panel.dev,🎯 全球直连
 - DOMAIN-SUFFIX,204cloud.com,🎯 全球直连
@@ -546,6 +547,7 @@ rules:
 - DOMAIN-SUFFIX,aigodlike.com,🎯 全球直连
 - DOMAIN-SUFFIX,aimes-soft.com,🎯 全球直连
 - DOMAIN-SUFFIX,ainfinit.com,🎯 全球直连
+- DOMAIN-SUFFIX,ainomam.com,🎯 全球直连
 - DOMAIN-SUFFIX,aisnogames.com,🎯 全球直连
 - DOMAIN-SUFFIX,aistudio-app.com,🎯 全球直连
 - DOMAIN-SUFFIX,aitongqian.com,🎯 全球直连
@@ -709,6 +711,7 @@ rules:
 - DOMAIN-SUFFIX,cmbc.run,🎯 全球直连
 - DOMAIN-SUFFIX,cmhk.com,🎯 全球直连
 - DOMAIN-SUFFIX,cmrh.com,🎯 全球直连
+- DOMAIN-SUFFIX,cmsrict.com,🎯 全球直连
 - DOMAIN-SUFFIX,cn-music.mefun.vip,🎯 全球直连
 - DOMAIN-SUFFIX,cnb.space,🎯 全球直连
 - DOMAIN-SUFFIX,cocav.com,🎯 全球直连
@@ -756,6 +759,7 @@ rules:
 - DOMAIN-SUFFIX,dfhog.com,🎯 全球直连
 - DOMAIN-SUFFIX,dg3yy.com,🎯 全球直连
 - DOMAIN-SUFFIX,dggdjt.com,🎯 全球直连
+- DOMAIN-SUFFIX,dgkux3v.cc,🎯 全球直连
 - DOMAIN-SUFFIX,dhjsnx.com,🎯 全球直连
 - DOMAIN-SUFFIX,dhub.kubesre.xyz,🎯 全球直连
 - DOMAIN-SUFFIX,diandaojia.net,🎯 全球直连
@@ -817,6 +821,7 @@ rules:
 - DOMAIN-SUFFIX,eyosc.com,🎯 全球直连
 - DOMAIN-SUFFIX,f691ax6.cc,🎯 全球直连
 - DOMAIN-SUFFIX,faka163.com,🎯 全球直连
+- DOMAIN-SUFFIX,fanconn.com,🎯 全球直连
 - DOMAIN-SUFFIX,faramita.cloud,🎯 全球直连
 - DOMAIN-SUFFIX,fastify.cc,🎯 全球直连
 - DOMAIN-SUFFIX,fb71ef91e1014.beer,🎯 全球直连
@@ -1047,6 +1052,7 @@ rules:
 - DOMAIN-SUFFIX,hx0.store,🎯 全球直连
 - DOMAIN-SUFFIX,hxzhyl.com,🎯 全球直连
 - DOMAIN-SUFFIX,hybiome.com,🎯 全球直连
+- DOMAIN-SUFFIX,hz-lawyer.com,🎯 全球直连
 - DOMAIN-SUFFIX,hzhuanen.top,🎯 全球直连
 - DOMAIN-SUFFIX,hzlawyer.net,🎯 全球直连
 - DOMAIN-SUFFIX,hzqsn.com,🎯 全球直连
@@ -1447,6 +1453,7 @@ rules:
 - DOMAIN-SUFFIX,quanpt.com,🎯 全球直连
 - DOMAIN-SUFFIX,quanxinfu.com,🎯 全球直连
 - DOMAIN-SUFFIX,quanzhua.com,🎯 全球直连
+- DOMAIN-SUFFIX,quarkpicture.com,🎯 全球直连
 - DOMAIN-SUFFIX,qushuiyin.ink,🎯 全球直连
 - DOMAIN-SUFFIX,quwan.co,🎯 全球直连
 - DOMAIN-SUFFIX,quxuanshu.com,🎯 全球直连
