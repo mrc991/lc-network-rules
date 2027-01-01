@@ -217,6 +217,6 @@ ops:
       ruleset=🎯 全球直连,[]DOMAIN-SUFFIX,airepay.net
       ruleset=🎯 全球直连,[]DOMAIN-SUFFIX,chinapayhongkong.com
 
-  - replace: ";由于 OpenClash 使用的大陆白名单收录不全，此处留有 geoip:cn 作为国内 IP 兜底"
+  - before: "ruleset=🎯 全球直连,[]GEOIP,cn,no-resolve"
     lines: |
       ;由于 OpenClash 使用的大陆白名单收录不全，此处留有 geoip:cn 作为国内 IP 兜底（必须 no-resolve：否则未命中域名会在本地真实解析，造成 DNS 泄漏）
