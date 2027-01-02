@@ -43,9 +43,35 @@ def load_src() -> tuple[dict, list[str]]:
     return src, pre
 
 
+_SINGLE_KEY_TYPES = frozenset({
+    "DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-REGEX",
+    "IP-CIDR", "IP-CIDR6", "GEOIP", "GEOSITE", "PROCESS-NAME",
+})
+
+
+def rule_match_key(rule: str) -> tuple[str, str] | None:
+    """单条件规则的匹配键 (type, value)，用于剔除已被前置规则完全遮蔽的下游重复规则。"""
+    parts = [p.strip() for p in rule.split(",")]
+    if len(parts) >= 3 and parts[0].upper() in _SINGLE_KEY_TYPES:
+        return (parts[0].upper(), parts[1].lower())
+    return None
+
+
 def merge_rules(pre: list[str], sub_rules: list[str]) -> list[str]:
-    seen = set(pre)
-    return list(pre) + [r for r in sub_rules if r not in seen]
+    seen_exact = set(pre)
+    seen_keys = {k for r in pre if (k := rule_match_key(r)) is not None}
+    merged = list(pre)
+    for r in sub_rules:
+        if r in seen_exact:
+            continue
+        k = rule_match_key(r)
+        if k is not None and k in seen_keys:
+            continue
+        seen_exact.add(r)
+        if k is not None:
+            seen_keys.add(k)
+        merged.append(r)
+    return merged
 
 
 def render(sub_rules: list[str]) -> str:

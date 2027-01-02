@@ -46,19 +46,43 @@ function lcMerge(dst, src) {
   return dst;
 }
 
+var LC_SINGLE_KEY_TYPES = {
+  "DOMAIN": true, "DOMAIN-SUFFIX": true, "DOMAIN-KEYWORD": true, "DOMAIN-REGEX": true,
+  "IP-CIDR": true, "IP-CIDR6": true, "GEOIP": true, "GEOSITE": true, "PROCESS-NAME": true
+};
+
+function lcRuleKey(rule) {
+  if (typeof rule !== "string") return "";
+  var parts = rule.split(",");
+  if (parts.length < 3) return "";
+  var t = parts[0].trim().toUpperCase();
+  if (!LC_SINGLE_KEY_TYPES[t]) return "";
+  return t + ":" + parts[1].trim().toLowerCase();
+}
+
 function main(config) {
   if (!lcIsMap(config)) config = {};
   lcMerge(config, LC_PATCH);
   var old = Array.isArray(config.rules) ? config.rules : [];
   var seen = {};
+  var seenKeys = {};
   var rules = [];
-  var i;
+  var i, r, k;
   for (i = 0; i < LC_PREPEND_RULES.length; i++) {
-    seen[LC_PREPEND_RULES[i]] = true;
-    rules.push(LC_PREPEND_RULES[i]);
+    r = LC_PREPEND_RULES[i];
+    seen[r] = true;
+    k = lcRuleKey(r);
+    if (k) seenKeys[k] = true;
+    rules.push(r);
   }
   for (i = 0; i < old.length; i++) {
-    if (!seen[old[i]]) rules.push(old[i]);
+    r = old[i];
+    if (seen[r]) continue;
+    k = lcRuleKey(r);
+    if (k && seenKeys[k]) continue;
+    seen[r] = true;
+    if (k) seenKeys[k] = true;
+    rules.push(r);
   }
   config.rules = rules;
   return config;

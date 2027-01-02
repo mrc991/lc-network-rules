@@ -3,13 +3,12 @@
 # rules = 源文件 prepend-rules + 同一模板 clash/Custom_Clash.ini 经 subconverter 展开的完整订阅规则。
 # Clash Mi 的 YAML 覆写对列表整体替换，所以这里的 rules 会替换订阅 rules，等效于把 prepend-rules 放到最前。
 # 注意：find-process-mode 会被 Clash Mi「核心设置 → 进程匹配模式」再覆盖，每台机器需在 App 里设为 always。
-# 订阅：2040 条，前置：70 条，合计：2110 条
+# 订阅：1991 条，前置：70 条，合计：2061 条
 ipv6: false
 allow-lan: false
 bind-address: 127.0.0.1
 find-process-mode: always
 external-ui-url: ''
-global-client-fingerprint: chrome
 keep-alive-idle: 30
 keep-alive-interval: 30
 dns:
@@ -45,7 +44,6 @@ dns:
   - +.qpic.cn
   - +.qlogo.cn
   - +.wechatos.net
-  - +.weixin.qq.com
   - +.wechat.com
   - +.weixin.com
   - +.servicewechat.com
@@ -55,9 +53,6 @@ dns:
   - +.tencent-cloud.net
   - +.qq.com
   - +.tencent.com
-  - localhost.ptlogin2.qq.com
-  - localhost.sec.qq.com
-  - localhost.*.weixin.qq.com
   - +.tailscale.com
   - +.tailscale.io
   - +.ts.net
@@ -70,13 +65,11 @@ dns:
   - +.synology.cn
   - +.synology.me
   - BigRichNAS
-  - BigRichNAS.local
   - +.anydesk.com
   - +.net.anydesk.com
   - +.anydesk.com.cn
   - +.net.anydesk.com.cn
   - c.ha.zdz.plus
-  - localhost
   - WORKGROUP
   - +.lan
   - +.local
@@ -109,18 +102,8 @@ dns:
   - +.time.edu.cn
   - +.ntp.org.cn
   - +.pool.ntp.org
-  - time1.cloud.tencent.com
   - +.music.163.com
-  - music.163.com
   - +.126.net
-  - +.y.qq.com
-  - y.qq.com
-  - streamoc.music.tc.qq.com
-  - mobileoc.music.tc.qq.com
-  - isure.stream.qqmusic.qq.com
-  - dl.stream.qqmusic.qq.com
-  - aqqmusic.tc.qq.com
-  - amobile.music.tc.qq.com
   - +.kuwo.cn
   - songsearch.kugou.com
   - trackercdn.kugou.com
@@ -128,7 +111,6 @@ dns:
   - music.taihe.com
   - +.xiami.com
   - +.music.migu.cn
-  - music.migu.cn
   - api.joox.com
   - joox.com
   - api-jooxtt.sanook.com
@@ -141,7 +123,6 @@ dns:
   - xbox.*.*.microsoft.com
   - xbox.*.microsoft.com
   - +.xboxlive.com
-  - xnotify.xboxlive.com
   - +.battle.net
   - +.battlenet.com.cn
   - +.wotgame.cn
@@ -188,7 +169,6 @@ dns:
   - +.market.xiaomi.com
   - Mijia Cloud
   - +.adguard.org
-  - local.adguard.org
   - +.cmbchina.com
   - +.cmbimg.com
   - +.pingan.com.cn
@@ -209,7 +189,6 @@ dns:
   - ps.res.netease.com
   - +.pub.3gppnetwork.org
   - proxy.golang.org
-  - router.asus.com
   - +.linksys.com
   - +.linksyssmartwifi.com
   - PDC._msDCS.*.*
@@ -224,11 +203,8 @@ dns:
   - resolver1.opendns.com
   - global.turn.twilio.com
   - app.yinxiang.com
-  - injections.adguard.org
   - shark007.net
-  - +.n.n.srv.nintendo.net
   - +.nintendowifi.net
-  - '*.*.xboxlive.com'
   - +.router.asus.com
   - heartbeat.belkin.com
   - +.mcdn.bilivideo.cn
@@ -376,8 +352,6 @@ rules:
 - DOMAIN-SUFFIX,chinapayhongkong.com,DIRECT
 - GEOSITE,private,🎯 全球直连
 - GEOIP,private,🎯 全球直连,no-resolve
-- DOMAIN,bsc-rpc.publicnode.com,🎯 全球直连
-- DOMAIN,api.gopluslabs.io,🎯 全球直连
 - DOMAIN-SUFFIX,tailscale.com,🀄️ 优选地址
 - DOMAIN-SUFFIX,tailscale.io,🀄️ 优选地址
 - DOMAIN-SUFFIX,jimxtc.com,🎥 TV Box
@@ -584,7 +558,6 @@ rules:
 - DOMAIN-SUFFIX,aqtwwx.net,🎯 全球直连
 - DOMAIN-SUFFIX,arctime.pro,🎯 全球直连
 - DOMAIN-SUFFIX,arena-cn.com,🎯 全球直连
-- DOMAIN-SUFFIX,argotunnel.com,🎯 全球直连
 - DOMAIN-SUFFIX,argslink.com,🎯 全球直连
 - DOMAIN-SUFFIX,arkdream.top,🎯 全球直连
 - DOMAIN-SUFFIX,armvm.com,🎯 全球直连
@@ -2102,8 +2075,6 @@ rules:
 - IP-CIDR,192.73.248.83/32,🎯 全球直连,no-resolve
 - IP-CIDR,192.73.252.134/32,🎯 全球直连,no-resolve
 - IP-CIDR,192.73.252.65/32,🎯 全球直连,no-resolve
-- IP-CIDR,198.41.192.0/24,🎯 全球直连,no-resolve
-- IP-CIDR,198.41.200.0/24,🎯 全球直连,no-resolve
 - IP-CIDR,199.38.181.103/32,🎯 全球直连,no-resolve
 - IP-CIDR,199.38.181.104/32,🎯 全球直连,no-resolve
 - IP-CIDR,199.38.181.71/32,🎯 全球直连,no-resolve
@@ -2326,21 +2297,6 @@ rules:
 - DOMAIN-SUFFIX,gdmf.apple.com,🍎 苹果中国
 - DOMAIN-SUFFIX,pba.apple.com,🍎 苹果中国
 - DOMAIN-SUFFIX,iphonesubmissions.apple.com,🍎 苹果中国
-- DOMAIN-SUFFIX,apple-pay.com,🎯 全球直连
-- DOMAIN-SUFFIX,applepay.com,🎯 全球直连
-- DOMAIN-SUFFIX,applepaycash.cn,🎯 全球直连
-- DOMAIN-SUFFIX,applepaysupplies.cn,🎯 全球直连
-- DOMAIN-SUFFIX,applewallet.com,🎯 全球直连
-- DOMAIN-SUFFIX,smp-device.apple.com,🎯 全球直连
-- DOMAIN-SUFFIX,smp-device-content.apple.com,🎯 全球直连
-- DOMAIN-SUFFIX,smp-payment.apple.com,🎯 全球直连
-- DOMAIN-SUFFIX,apple-pay-gateway.apple.com,🎯 全球直连
-- DOMAIN-SUFFIX,pass.id.apple.com,🎯 全球直连
-- DOMAIN-SUFFIX,wallet.apple.com,🎯 全球直连
-- DOMAIN-SUFFIX,api.apple-pay.com,🎯 全球直连
-- DOMAIN-SUFFIX,c-apple-pay.apple.com,🎯 全球直连
-- DOMAIN-SUFFIX,smoot.apple.com,🎯 全球直连
-- DOMAIN-KEYWORD,apple-pay,🎯 全球直连
 - GEOSITE,category-games,🎮 游戏平台
 - GEOSITE,microsoft@cn,Ⓜ️ 微软中国
 - DOMAIN-KEYWORD,filen,📁 文件传输
@@ -2351,20 +2307,10 @@ rules:
 - DOMAIN-SUFFIX,drivefrontend-pa.googleapis.com,📁 文件传输
 - DOMAIN-SUFFIX,signaler-pa.googleapis.com,📁 文件传输
 - DOMAIN-SUFFIX,signaler-pa.clients6.google.com,📁 文件传输
-- DOMAIN,homebistro.bigrich.cc,🎯 全球直连
 - DOMAIN-SUFFIX,bigrich.cc,🚀 手动选择
-- DOMAIN-SUFFIX,synology.com,🎯 全球直连
-- DOMAIN-SUFFIX,synology.cn,🎯 全球直连
-- DOMAIN-SUFFIX,quickconnect.to,🎯 全球直连
-- DOMAIN-SUFFIX,quickconnect.cn,🎯 全球直连
 - DOMAIN-SUFFIX,heiyu.space,🎯 全球直连
 - DOMAIN-SUFFIX,lazycat.cloud,🎯 全球直连
-- DOMAIN-SUFFIX,anydesk.com,🎯 全球直连
-- DOMAIN-SUFFIX,net.anydesk.com,🎯 全球直连
-- DOMAIN-SUFFIX,anydesk.com.cn,🎯 全球直连
-- DOMAIN-SUFFIX,net.anydesk.com.cn,🎯 全球直连
 - DOMAIN-KEYWORD,blueair,🎯 全球直连
-- DOMAIN,c.ha.zdz.plus,🎯 全球直连
 - DOMAIN-KEYWORD,qzymetc,🇭🇰 香港节点
 - GEOSITE,category-cryptocurrency,📈 Crypto
 - IP-CIDR,47.246.0.0/16,🎯 全球直连,no-resolve
@@ -2376,26 +2322,7 @@ rules:
 - DOMAIN-SUFFIX,alibabadns.com,🎯 全球直连
 - DOMAIN-SUFFIX,tbcache.com,🎯 全球直连
 - DOMAIN-SUFFIX,umeng.com,🎯 全球直连
-- DOMAIN-SUFFIX,unionpay.com,🎯 全球直连
-- DOMAIN-SUFFIX,unionpay.cn,🎯 全球直连
 - DOMAIN-SUFFIX,unionpay.net,🎯 全球直连
-- DOMAIN-SUFFIX,unionpaysecure.com,🎯 全球直连
-- DOMAIN-SUFFIX,unionpayintl.com,🎯 全球直连
-- DOMAIN-SUFFIX,unionpayintl.cn,🎯 全球直连
-- DOMAIN-SUFFIX,95516.com,🎯 全球直连
-- DOMAIN-SUFFIX,95516.cn,🎯 全球直连
-- DOMAIN-SUFFIX,95516.net,🎯 全球直连
-- DOMAIN-SUFFIX,chinaums.com,🎯 全球直连
-- DOMAIN-SUFFIX,chinapay.com,🎯 全球直连
-- DOMAIN-SUFFIX,chinapay.cn,🎯 全球直连
-- DOMAIN-SUFFIX,chinaunionpay.com,🎯 全球直连
-- DOMAIN-SUFFIX,chinaunionpay.com.cn,🎯 全球直连
-- DOMAIN-SUFFIX,chinaunionpay.net,🎯 全球直连
-- DOMAIN-SUFFIX,cup.com.cn,🎯 全球直连
-- DOMAIN-SUFFIX,cup62.cn,🎯 全球直连
-- DOMAIN-SUFFIX,cloudpay.com.cn,🎯 全球直连
-- DOMAIN-SUFFIX,airepay.net,🎯 全球直连
-- DOMAIN-SUFFIX,chinapayhongkong.com,🎯 全球直连
 - GEOSITE,googlefcm,🇬 谷歌服务
 - GEOSITE,google,🇬 谷歌服务
 - GEOSITE,tiktok,🎶 TikTok
