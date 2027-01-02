@@ -279,6 +279,8 @@ def test_overwrites() -> None:
         _fail("Clash Mi dns.respect-rules must be true")
     if "rule-providers" in mi:
         _fail("Clash Mi must not carry AdBlock rule-providers")
+    if "global-client-fingerprint" in mi:
+        _fail("Clash Mi must not carry deprecated global-client-fingerprint")
     rules = mi.get("prepend-rules") or []
     if rules[0] != "AND,((NETWORK,udp),(DST-PORT,443)),REJECT":
         _fail("Clash Mi prepend-rules[0] must be QUIC REJECT")
@@ -343,6 +345,13 @@ def test_overwrites() -> None:
     if js != build_clashmi_js.render():
         _fail("overwrite/Clash_Mi_Merge.js is stale; run scripts/build_clashmi_js.py")
     # 前置规则同时出现在展开订阅里时，文件头必须按去重后的条数计，render 才能还原同一文件。
+    # 被前置 DIRECT 遮蔽的同 (type, value) 下游规则应被剔除，避免不可达死规则
+    shadow_test = build_clashmi_yaml.merge_rules(
+        ["DOMAIN-SUFFIX,unionpay.com,DIRECT"],
+        ["DOMAIN-SUFFIX,unionpay.com,🎯 全球直连", "DOMAIN-SUFFIX,example.test,🚀 手动选择"],
+    )
+    if shadow_test != ["DOMAIN-SUFFIX,unionpay.com,DIRECT", "DOMAIN-SUFFIX,example.test,🚀 手动选择"]:
+        _fail(f"merge_rules must drop shadowed rule: {shadow_test}")
     overlapped = list(rules[:2]) + ["DOMAIN-SUFFIX,example.test,🚀 手动选择", rules[0]]
     rendered = build_clashmi_yaml.render(overlapped)
     pre_n = int(re.search(r"前置：(\d+) 条", rendered).group(1))

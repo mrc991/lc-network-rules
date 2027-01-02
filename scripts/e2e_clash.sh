@@ -104,7 +104,9 @@ assert "prepend-rules" not in mi, "generated overwrite must not carry prepend-ru
 assert rules[:len(pre)] == pre, "Clash Mi YAML overwrite: rules do not start with prepend-rules"
 assert len(rules) == len(set(rules)), "duplicate rules in Clash Mi YAML overwrite"
 if fresh:
-    expect = pre + [r for r in sub["rules"] if r not in set(pre)]
+    sys.path.insert(0, str(__import__("pathlib").Path(sys.argv[2]).resolve().parents[1] / "scripts"))
+    import build_clashmi_yaml as _bcy
+    expect = _bcy.merge_rules(pre, sub["rules"])
     assert rules == expect, "Clash Mi YAML overwrite rules != prepend + expanded subscription rules"
 assert cfg["proxies"] == sub["proxies"], "proxies changed by overwrite"
 assert cfg["proxy-groups"] == sub["proxy-groups"], "proxy-groups changed by overwrite"

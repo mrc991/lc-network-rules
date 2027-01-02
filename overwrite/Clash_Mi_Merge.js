@@ -9,7 +9,6 @@ var LC_PATCH = {
   "bind-address": "127.0.0.1",
   "find-process-mode": "always",
   "external-ui-url": "",
-  "global-client-fingerprint": "chrome",
   "keep-alive-idle": 30,
   "keep-alive-interval": 30,
   "dns": {
@@ -51,7 +50,6 @@ var LC_PATCH = {
       "+.qpic.cn",
       "+.qlogo.cn",
       "+.wechatos.net",
-      "+.weixin.qq.com",
       "+.wechat.com",
       "+.weixin.com",
       "+.servicewechat.com",
@@ -61,9 +59,6 @@ var LC_PATCH = {
       "+.tencent-cloud.net",
       "+.qq.com",
       "+.tencent.com",
-      "localhost.ptlogin2.qq.com",
-      "localhost.sec.qq.com",
-      "localhost.*.weixin.qq.com",
       "+.tailscale.com",
       "+.tailscale.io",
       "+.ts.net",
@@ -76,13 +71,11 @@ var LC_PATCH = {
       "+.synology.cn",
       "+.synology.me",
       "BigRichNAS",
-      "BigRichNAS.local",
       "+.anydesk.com",
       "+.net.anydesk.com",
       "+.anydesk.com.cn",
       "+.net.anydesk.com.cn",
       "c.ha.zdz.plus",
-      "localhost",
       "WORKGROUP",
       "+.lan",
       "+.local",
@@ -115,18 +108,8 @@ var LC_PATCH = {
       "+.time.edu.cn",
       "+.ntp.org.cn",
       "+.pool.ntp.org",
-      "time1.cloud.tencent.com",
       "+.music.163.com",
-      "music.163.com",
       "+.126.net",
-      "+.y.qq.com",
-      "y.qq.com",
-      "streamoc.music.tc.qq.com",
-      "mobileoc.music.tc.qq.com",
-      "isure.stream.qqmusic.qq.com",
-      "dl.stream.qqmusic.qq.com",
-      "aqqmusic.tc.qq.com",
-      "amobile.music.tc.qq.com",
       "+.kuwo.cn",
       "songsearch.kugou.com",
       "trackercdn.kugou.com",
@@ -134,7 +117,6 @@ var LC_PATCH = {
       "music.taihe.com",
       "+.xiami.com",
       "+.music.migu.cn",
-      "music.migu.cn",
       "api.joox.com",
       "joox.com",
       "api-jooxtt.sanook.com",
@@ -147,7 +129,6 @@ var LC_PATCH = {
       "xbox.*.*.microsoft.com",
       "xbox.*.microsoft.com",
       "+.xboxlive.com",
-      "xnotify.xboxlive.com",
       "+.battle.net",
       "+.battlenet.com.cn",
       "+.wotgame.cn",
@@ -194,7 +175,6 @@ var LC_PATCH = {
       "+.market.xiaomi.com",
       "Mijia Cloud",
       "+.adguard.org",
-      "local.adguard.org",
       "+.cmbchina.com",
       "+.cmbimg.com",
       "+.pingan.com.cn",
@@ -215,7 +195,6 @@ var LC_PATCH = {
       "ps.res.netease.com",
       "+.pub.3gppnetwork.org",
       "proxy.golang.org",
-      "router.asus.com",
       "+.linksys.com",
       "+.linksyssmartwifi.com",
       "PDC._msDCS.*.*",
@@ -230,11 +209,8 @@ var LC_PATCH = {
       "resolver1.opendns.com",
       "global.turn.twilio.com",
       "app.yinxiang.com",
-      "injections.adguard.org",
       "shark007.net",
-      "+.n.n.srv.nintendo.net",
       "+.nintendowifi.net",
-      "*.*.xboxlive.com",
       "+.router.asus.com",
       "heartbeat.belkin.com",
       "+.mcdn.bilivideo.cn",
@@ -414,19 +390,43 @@ function lcMerge(dst, src) {
   return dst;
 }
 
+var LC_SINGLE_KEY_TYPES = {
+  "DOMAIN": true, "DOMAIN-SUFFIX": true, "DOMAIN-KEYWORD": true, "DOMAIN-REGEX": true,
+  "IP-CIDR": true, "IP-CIDR6": true, "GEOIP": true, "GEOSITE": true, "PROCESS-NAME": true
+};
+
+function lcRuleKey(rule) {
+  if (typeof rule !== "string") return "";
+  var parts = rule.split(",");
+  if (parts.length < 3) return "";
+  var t = parts[0].trim().toUpperCase();
+  if (!LC_SINGLE_KEY_TYPES[t]) return "";
+  return t + ":" + parts[1].trim().toLowerCase();
+}
+
 function main(config) {
   if (!lcIsMap(config)) config = {};
   lcMerge(config, LC_PATCH);
   var old = Array.isArray(config.rules) ? config.rules : [];
   var seen = {};
+  var seenKeys = {};
   var rules = [];
-  var i;
+  var i, r, k;
   for (i = 0; i < LC_PREPEND_RULES.length; i++) {
-    seen[LC_PREPEND_RULES[i]] = true;
-    rules.push(LC_PREPEND_RULES[i]);
+    r = LC_PREPEND_RULES[i];
+    seen[r] = true;
+    k = lcRuleKey(r);
+    if (k) seenKeys[k] = true;
+    rules.push(r);
   }
   for (i = 0; i < old.length; i++) {
-    if (!seen[old[i]]) rules.push(old[i]);
+    r = old[i];
+    if (seen[r]) continue;
+    k = lcRuleKey(r);
+    if (k && seenKeys[k]) continue;
+    seen[r] = true;
+    if (k) seenKeys[k] = true;
+    rules.push(r);
   }
   config.rules = rules;
   return config;

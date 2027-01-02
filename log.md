@@ -216,3 +216,17 @@
 - 是否已推送远端：否。仅本地提交，未推送、未开 PR。
 - 跨仓库联动影响：工作区 `4.project/GitHub/lc-network-rules/README.md` 与 `log.md` 同步备注。本机 GUI.for.SingBox 运行配置未改。三台路由器未改。
 - 可迁移经验：`[Cue: 只改开发与下载里某一个域名的出口] -> [Lesson: clash-overlay、build_singbox.py 的 domain_suffix 列表、Custom_Clash.ini、Shadowrocket、Clash Mi 展开规则和 singbox 模板要一起改；只改 overlay 时 iOS sing-box 模板不会跟着变]`
+
+## 2027-01-02（清理废弃 global-client-fingerprint、冗余 fake-ip-filter 与被遮蔽死规则）
+
+- 任务目标：在不改变任何分流与 DNS 行为的前提下，清理 `Clash_Mi_Merge` 废弃字段、冗余 `fake-ip-filter` 与被前置规则遮蔽的不可达死规则。
+- 分支名：`opt/clean-overwrite-rules-20270102`
+- 修改文件：`custom/Clash_Mi_Merge.src.yaml`、`scripts/build_clashmi_yaml.py`、`scripts/build_clashmi_js.py`、`scripts/e2e_clash.sh`、`scripts/tests.py`、`overwrite/Clash_Mi_Merge.yaml`、`overwrite/Clash_Mi_Merge.js`、`singbox/ios_singbox_template.json`、`log.md`
+- 改动内容与原因：
+  - 移除 mihomo 1.19.31+ 已移除的 `global-client-fingerprint: chrome`，消除启动告警。
+  - 从 `dns.fake-ip-filter` 移除 23 条已被同表 `+.父域名`（`+.qq.com`/`+.tencent.com`/`+.local`/`+.localhost`/`+.music.163.com`/`+.music.migu.cn`/`+.xboxlive.com`/`+.adguard.org`/`+.router.asus.com`/`+.srv.nintendo.net`）严格覆盖的纯冗余项（212 → 189），保留显式 STUN 白名单 `stun.qq.com` 与 AnyDesk 断言项；同步由 `build_singbox.py` 重建 `singbox/ios_singbox_template.json`（移除对应 24 条重复项）。
+  - `build_clashmi_yaml.py` 与 `build_clashmi_js.py` 合并规则改为同时按单条件 `(type, value)` 去重，消除 49 条已被 `prepend-rules` `DIRECT` 遮蔽的下游 `🎯 全球直连` 不可达规则（2110 → 2061），同步更新 `e2e_clash.sh` 与 `tests.py` 断言。
+- 验证命令及结果：`scripts/build_clashmi_yaml.py`、`scripts/build_clashmi_js.py`、`scripts/build_singbox.py`、`scripts/tests.py` 10/10 all passed、`git diff --check` 通过。
+- 是否已推送远端：已推送功能分支 `opt/clean-overwrite-rules-20270102` 并开启 PR（待 CI 通过及 LC 确认合并 `main`）。
+- 跨仓库联动影响：同步推进三台路由器（`MT6000`、`ac86u-office`、`ac86u-tc`）清理对应 23 条冗余 `fake-ip-filter`。
+- 可迁移经验：无
